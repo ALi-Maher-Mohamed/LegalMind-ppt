@@ -1,31 +1,30 @@
 <!doctype html>
-<html lang="ar" dir="ltr">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LegalMind — Project Presentation</title>
+    <title>LegalMind — Business Presentation</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&family=Amiri:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --navy: #0a0f1e;
-        --navy-mid: #111827;
-        --navy-light: #1e2d45;
-        --gold: #c9993a;
-        --gold-bright: #e8b84b;
-        --gold-pale: #f5e6c0;
-        --crimson: #9b1c2e;
-        --crimson-bright: #c42840;
-        --slate: #94a3b8;
-        --slate-light: #cbd5e1;
-        --white: #f8f9fa;
-        --green: #2d6a4f;
-        --green-bright: #40916c;
-        --blue-accent: #1d4ed8;
-        --blue-light: #3b82f6;
+        --ink: #0d0e12;
+        --ink2: #161820;
+        --ink3: #1e2130;
+        --gold: #c8952f;
+        --gold2: #e8b84b;
+        --gold-pale: #f5e2b8;
+        --off: #f0ede6;
+        --slate: #8a8fa8;
+        --slate2: #b8bdd0;
+        --white: #f8f7f4;
+        --red: #b5263a;
+        --green: #1d6b45;
+        --blue: #1a3f6f;
+        --amber: #92600f;
       }
 
       * {
@@ -34,303 +33,168 @@
         box-sizing: border-box;
       }
 
-      html {
-        scroll-behavior: smooth;
-      }
-
       body {
-        font-family: "DM Sans", sans-serif;
-        background: var(--navy);
+        font-family: "Tajawal", sans-serif;
+        background: var(--ink);
         color: var(--white);
-        overflow: hidden;
         height: 100vh;
-        width: 100vw;
-      }
-
-      /* ── SLIDE ENGINE ── */
-      .slides-container {
-        width: 100%;
-        height: 100vh;
-        position: relative;
         overflow: hidden;
+        user-select: none;
       }
 
-      .slide {
-        position: absolute;
-        inset: 0;
-        padding: clamp(24px, 4vw, 60px) clamp(24px, 5vw, 80px);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        opacity: 0;
-        transform: translateY(30px);
-        transition:
-          opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-          transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        pointer-events: none;
-        overflow: hidden;
-      }
-
-      .slide.active {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: all;
-      }
-
-      .slide.exit {
-        opacity: 0;
-        transform: translateY(-30px);
-      }
-
-      /* ── BACKGROUNDS ── */
-      .slide::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(
-            ellipse 80% 60% at 70% 50%,
-            rgba(201, 153, 58, 0.06) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 50% 40% at 10% 80%,
-            rgba(155, 28, 46, 0.05) 0%,
-            transparent 50%
-          );
-        pointer-events: none;
-      }
-
-      /* Golden horizontal rule used across slides */
-      .gold-rule {
-        height: 2px;
-        background: linear-gradient(90deg, var(--gold), transparent);
-        margin-bottom: clamp(16px, 2.5vw, 32px);
-        width: clamp(80px, 12vw, 160px);
-      }
-
-      /* ── NAVIGATION ── */
-      .nav {
-        position: fixed;
-        bottom: 28px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        z-index: 100;
-        background: rgba(10, 15, 30, 0.85);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(201, 153, 58, 0.25);
-        border-radius: 50px;
-        padding: 10px 22px;
-      }
-
-      .nav button {
-        background: none;
-        border: none;
-        color: var(--slate);
-        cursor: pointer;
-        font-size: 18px;
-        padding: 4px 8px;
-        transition: color 0.2s;
-        display: flex;
-        align-items: center;
-      }
-
-      .nav button:hover {
-        color: var(--gold);
-      }
-
-      .slide-counter {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--slate);
-        min-width: 48px;
-        text-align: center;
-        letter-spacing: 1px;
-      }
-
-      .progress-dots {
-        display: flex;
-        gap: 5px;
-      }
-
-      .dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: rgba(201, 153, 58, 0.25);
-        transition: all 0.3s;
-        cursor: pointer;
-      }
-
-      .dot.active {
-        background: var(--gold);
-        transform: scale(1.4);
-      }
-
-      /* ── TOP BAR ── */
-      .topbar {
+      /* ── PROGRESS BAR ── */
+      #progress {
         position: fixed;
         top: 0;
         left: 0;
         right: 0;
         height: 3px;
-        background: rgba(201, 153, 58, 0.15);
+        background: rgba(200, 149, 47, 0.15);
+        z-index: 999;
+      }
+      #progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--gold2));
+        transition: width 0.5s ease;
+      }
+
+      /* ── SLIDE ENGINE ── */
+      .deck {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        padding: clamp(28px, 4vw, 64px) clamp(32px, 5vw, 80px)
+          clamp(20px, 3vw, 50px);
+        opacity: 0;
+        transform: translateX(40px);
+        transition:
+          opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .slide.active {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: all;
+      }
+      .slide.exit {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+
+      /* ── NAV ── */
+      #nav {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        background: rgba(13, 14, 18, 0.9);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(200, 149, 47, 0.2);
+        border-radius: 40px;
+        padding: 8px 20px;
         z-index: 100;
       }
-
-      .topbar-fill {
-        height: 100%;
-        background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-        transition: width 0.4s ease;
+      #nav button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--slate);
+        font-size: 16px;
+        padding: 4px 10px;
+        transition: color 0.2s;
+        font-family: "Tajawal", sans-serif;
       }
-
-      /* ─────────────────────────────────────
-           SLIDE 1: TITLE
-        ───────────────────────────────────── */
-      .slide-title {
-        align-items: center;
-        text-align: center;
-        background: var(--navy);
-      }
-
-      .slide-title .emblem {
-        width: clamp(60px, 8vw, 90px);
-        height: clamp(60px, 8vw, 90px);
-        background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: clamp(28px, 4vw, 42px);
-        margin-bottom: clamp(16px, 2.5vw, 28px);
-        box-shadow:
-          0 0 60px rgba(201, 153, 58, 0.3),
-          0 0 120px rgba(201, 153, 58, 0.1);
-        animation: pulse 3s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          box-shadow:
-            0 0 60px rgba(201, 153, 58, 0.3),
-            0 0 120px rgba(201, 153, 58, 0.1);
-        }
-        50% {
-          box-shadow:
-            0 0 80px rgba(201, 153, 58, 0.5),
-            0 0 160px rgba(201, 153, 58, 0.15);
-        }
-      }
-
-      .slide-title h1 {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(40px, 8vw, 96px);
-        font-weight: 900;
-        color: var(--white);
-        letter-spacing: -1px;
-        line-height: 1;
-        margin-bottom: 12px;
-      }
-
-      .slide-title .title-accent {
+      #nav button:hover {
         color: var(--gold);
       }
-
-      .slide-title .subtitle {
-        font-size: clamp(14px, 2vw, 20px);
+      #counter {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
         color: var(--slate);
+        min-width: 44px;
+        text-align: center;
+      }
+      .dots {
+        display: flex;
+        gap: 5px;
+      }
+      .dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: rgba(200, 149, 47, 0.2);
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .dot.on {
+        background: var(--gold);
+        transform: scale(1.5);
+      }
+
+      /* ── SLIDE NUMBER ── */
+      .snum {
+        position: absolute;
+        top: clamp(16px, 2.5vw, 28px);
+        left: clamp(32px, 5vw, 80px);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: rgba(200, 149, 47, 0.4);
+        letter-spacing: 2px;
+      }
+
+      /* ── TYPOGRAPHY ── */
+      .eyebrow {
+        font-size: clamp(10px, 1.2vw, 13px);
         letter-spacing: 4px;
         text-transform: uppercase;
-        font-weight: 400;
-        margin-bottom: clamp(24px, 3.5vw, 48px);
-      }
-
-      .title-tagline {
-        font-size: clamp(13px, 1.6vw, 17px);
-        color: var(--gold-pale);
-        font-style: italic;
-        margin-bottom: clamp(24px, 3vw, 40px);
-        font-family: "Amiri", serif;
-      }
-
-      .title-stats {
-        display: flex;
-        gap: clamp(20px, 4vw, 48px);
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .title-stat {
-        text-align: center;
-      }
-
-      .title-stat .num {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(28px, 4vw, 44px);
-        font-weight: 700;
         color: var(--gold);
-        line-height: 1;
+        margin-bottom: clamp(6px, 1vw, 12px);
+        font-weight: 500;
       }
-
-      .title-stat .lbl {
-        font-size: clamp(10px, 1.2vw, 13px);
-        color: var(--slate);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-top: 4px;
-      }
-
-      .divider-v {
-        width: 1px;
-        height: 40px;
-        background: rgba(201, 153, 58, 0.2);
-      }
-
-      /* ─────────────────────────────────────
-           SLIDE HEADER STYLE (reused)
-        ───────────────────────────────────── */
-      .slide-header {
-        margin-bottom: clamp(16px, 2.5vw, 32px);
-      }
-
-      .slide-header .tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: clamp(9px, 1.1vw, 12px);
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--gold);
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      .slide-header h2 {
+      .headline {
         font-family: "Playfair Display", serif;
-        font-size: clamp(22px, 3.5vw, 44px);
-        font-weight: 700;
+        font-size: clamp(28px, 4.5vw, 58px);
+        font-weight: 900;
+        line-height: 1.05;
         color: var(--white);
-        line-height: 1.1;
       }
-
-      .slide-header p {
-        font-size: clamp(11px, 1.4vw, 15px);
-        color: var(--slate);
-        margin-top: 6px;
+      .headline .g {
+        color: var(--gold);
+      }
+      .sub {
+        font-size: clamp(12px, 1.5vw, 17px);
+        color: var(--slate2);
+        margin-top: clamp(6px, 1vw, 12px);
+        line-height: 1.6;
+      }
+      .rule {
+        height: 2px;
+        background: linear-gradient(90deg, var(--gold), transparent);
+        width: clamp(60px, 8vw, 120px);
+        margin: clamp(10px, 1.5vw, 20px) 0;
       }
 
       /* ── CARDS ── */
       .card {
-        background: rgba(30, 45, 69, 0.7);
-        border: 1px solid rgba(201, 153, 58, 0.18);
-        border-radius: 12px;
-        padding: clamp(12px, 1.8vw, 22px);
+        background: var(--ink2);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 14px;
+        padding: clamp(14px, 2vw, 24px);
         position: relative;
         overflow: hidden;
       }
-
       .card::before {
         content: "";
         position: absolute;
@@ -338,1713 +202,1323 @@
         left: 0;
         right: 0;
         height: 2px;
+      }
+      .card.gold::before {
         background: linear-gradient(90deg, var(--gold), transparent);
       }
-
-      .card.crimson::before {
-        background: linear-gradient(90deg, var(--crimson-bright), transparent);
+      .card.red::before {
+        background: linear-gradient(90deg, var(--red), transparent);
       }
       .card.green::before {
-        background: linear-gradient(90deg, var(--green-bright), transparent);
+        background: linear-gradient(90deg, var(--green), transparent);
       }
       .card.blue::before {
-        background: linear-gradient(90deg, var(--blue-light), transparent);
+        background: linear-gradient(90deg, var(--blue), transparent);
+      }
+      .card.amber::before {
+        background: linear-gradient(90deg, var(--amber), transparent);
       }
 
-      .card h3 {
-        font-size: clamp(11px, 1.4vw, 15px);
-        font-weight: 600;
-        color: var(--gold);
-        margin-bottom: 8px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .card.crimson h3 {
-        color: var(--crimson-bright);
-      }
-      .card.green h3 {
-        color: var(--green-bright);
-      }
-      .card.blue h3 {
-        color: var(--blue-light);
-      }
-
-      .card p,
-      .card li {
-        font-size: clamp(10px, 1.3vw, 14px);
-        color: var(--slate-light);
-        line-height: 1.6;
-      }
-
-      .card ul {
-        padding-left: 16px;
-      }
-
-      /* ── GRID LAYOUTS ── */
-      .grid-2 {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: clamp(12px, 2vw, 24px);
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: clamp(10px, 1.5vw, 18px);
-      }
-      .grid-4 {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: clamp(8px, 1.2vw, 14px);
-      }
-
-      /* ── FLOW STEP ── */
-      .flow-step {
-        display: flex;
-        align-items: flex-start;
-        gap: clamp(10px, 1.5vw, 18px);
-      }
-
-      .flow-num {
-        min-width: clamp(28px, 3.5vw, 40px);
-        height: clamp(28px, 3.5vw, 40px);
-        background: linear-gradient(135deg, var(--gold), var(--gold-bright));
-        border-radius: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "JetBrains Mono", monospace;
-        font-weight: 600;
-        font-size: clamp(11px, 1.3vw, 14px);
-        color: var(--navy);
-        flex-shrink: 0;
-      }
-
-      .flow-content strong {
-        font-size: clamp(11px, 1.4vw, 15px);
-        color: var(--white);
-        display: block;
-        margin-bottom: 3px;
-      }
-
-      .flow-content span {
-        font-size: clamp(9px, 1.1vw, 12px);
-        color: var(--slate);
-      }
-
-      /* ── TABLE ── */
-      .styled-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: clamp(9px, 1.2vw, 13px);
-      }
-
-      .styled-table thead tr {
-        border-bottom: 1px solid rgba(201, 153, 58, 0.4);
-      }
-
-      .styled-table th {
-        padding: clamp(6px, 1vw, 10px) clamp(8px, 1.2vw, 14px);
-        text-align: left;
-        color: var(--gold);
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        font-size: clamp(8px, 1vw, 11px);
-        font-family: "JetBrains Mono", monospace;
-      }
-
-      .styled-table td {
-        padding: clamp(6px, 0.8vw, 9px) clamp(8px, 1.2vw, 14px);
-        color: var(--slate-light);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        vertical-align: top;
-      }
-
-      .styled-table td strong {
-        color: var(--white);
-      }
-
-      .styled-table tbody tr:hover td {
-        background: rgba(201, 153, 58, 0.04);
-      }
-
-      /* ── BADGES ── */
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        padding: 2px 8px;
-        border-radius: 4px;
-        font-size: clamp(8px, 1vw, 11px);
-        font-weight: 600;
-        font-family: "JetBrains Mono", monospace;
-        letter-spacing: 0.5px;
-      }
-
-      .badge-gold {
-        background: rgba(201, 153, 58, 0.15);
-        color: var(--gold-bright);
-        border: 1px solid rgba(201, 153, 58, 0.3);
-      }
-      .badge-green {
-        background: rgba(64, 145, 108, 0.15);
-        color: #6ee7b7;
-        border: 1px solid rgba(64, 145, 108, 0.3);
-      }
-      .badge-blue {
-        background: rgba(59, 130, 246, 0.15);
-        color: #93c5fd;
-        border: 1px solid rgba(59, 130, 246, 0.3);
-      }
-      .badge-red {
-        background: rgba(155, 28, 46, 0.2);
-        color: #fca5a5;
-        border: 1px solid rgba(155, 28, 46, 0.3);
-      }
-      .badge-purple {
-        background: rgba(139, 92, 246, 0.15);
-        color: #c4b5fd;
-        border: 1px solid rgba(139, 92, 246, 0.3);
-      }
-
-      /* ── MODEL CARDS ── */
-      .model-card {
-        background: rgba(10, 15, 30, 0.8);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 14px;
-        padding: clamp(14px, 2vw, 24px);
-        position: relative;
-        overflow: hidden;
-        transition: border-color 0.3s;
-      }
-
-      .model-card:hover {
-        border-color: rgba(201, 153, 58, 0.3);
-      }
-
-      .model-card .model-icon {
-        font-size: clamp(22px, 3vw, 36px);
-        margin-bottom: 10px;
-      }
-
-      .model-card .model-name {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(13px, 1.7vw, 20px);
+      .card-title {
+        font-size: clamp(12px, 1.5vw, 16px);
         font-weight: 700;
         color: var(--white);
-        margin-bottom: 4px;
+        margin-bottom: 8px;
+      }
+      .card-body {
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: var(--slate2);
+        line-height: 1.7;
       }
 
-      .model-card .model-role {
-        font-size: clamp(9px, 1.1vw, 12px);
+      /* ── GRID ── */
+      .g2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(10px, 1.5vw, 20px);
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: clamp(8px, 1.2vw, 16px);
+      }
+      .g4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: clamp(8px, 1vw, 14px);
+      }
+
+      /* ── STAT ── */
+      .stat-big {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(36px, 6vw, 72px);
+        font-weight: 900;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .stat-lbl {
+        font-size: clamp(10px, 1.2vw, 13px);
         color: var(--slate);
         text-transform: uppercase;
         letter-spacing: 2px;
-        margin-bottom: 10px;
+        margin-top: 4px;
       }
 
-      .model-card .model-desc {
-        font-size: clamp(9px, 1.1vw, 12px);
-        color: var(--slate-light);
+      /* ── SWOT ── */
+      .swot-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: clamp(8px, 1.2vw, 16px);
+        flex: 1;
+      }
+      .swot-cell {
+        border-radius: 12px;
+        padding: clamp(14px, 2vw, 22px);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .swot-cell.S {
+        background: rgba(29, 107, 69, 0.15);
+        border: 1px solid rgba(29, 107, 69, 0.35);
+      }
+      .swot-cell.W {
+        background: rgba(181, 38, 58, 0.12);
+        border: 1px solid rgba(181, 38, 58, 0.3);
+      }
+      .swot-cell.O {
+        background: rgba(26, 63, 111, 0.18);
+        border: 1px solid rgba(26, 63, 111, 0.4);
+      }
+      .swot-cell.T {
+        background: rgba(146, 96, 15, 0.15);
+        border: 1px solid rgba(146, 96, 15, 0.35);
+      }
+
+      .swot-letter {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 4vw, 48px);
+        font-weight: 900;
+        line-height: 1;
+        opacity: 0.25;
+        position: absolute;
+        top: 10px;
+        left: 14px;
+      }
+      .swot-cell.S .swot-letter {
+        color: #4ade80;
+      }
+      .swot-cell.W .swot-letter {
+        color: #f87171;
+      }
+      .swot-cell.O .swot-letter {
+        color: #60a5fa;
+      }
+      .swot-cell.T .swot-letter {
+        color: #fbbf24;
+      }
+
+      .swot-tag {
+        font-size: clamp(10px, 1.2vw, 13px);
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding-right: 36px;
+      }
+      .swot-cell.S .swot-tag {
+        color: #4ade80;
+      }
+      .swot-cell.W .swot-tag {
+        color: #f87171;
+      }
+      .swot-cell.O .swot-tag {
+        color: #60a5fa;
+      }
+      .swot-cell.T .swot-tag {
+        color: #fbbf24;
+      }
+
+      .swot-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .swot-list li {
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: var(--slate2);
+        padding-right: 14px;
+        position: relative;
+        line-height: 1.5;
+      }
+      .swot-list li::before {
+        content: "—";
+        position: absolute;
+        right: 0;
+        color: var(--slate);
+        font-size: 10px;
+      }
+
+      /* ── COMPETITOR ── */
+      .comp-row {
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 1.5vw, 18px);
+        padding: clamp(10px, 1.3vw, 16px) clamp(14px, 1.8vw, 22px);
+        border-radius: 10px;
+        background: var(--ink2);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: border-color 0.2s;
+      }
+      .comp-row:hover {
+        border-color: rgba(200, 149, 47, 0.2);
+      }
+      .comp-name {
+        font-size: clamp(12px, 1.5vw, 15px);
+        font-weight: 700;
+        color: var(--white);
+        min-width: clamp(90px, 12vw, 150px);
+      }
+      .comp-desc {
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: var(--slate2);
+        flex: 1;
+      }
+      .comp-tags {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        padding: 2px 9px;
+        border-radius: 4px;
+        font-size: clamp(8px, 0.9vw, 11px);
+        font-weight: 600;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .tag-r {
+        background: rgba(181, 38, 58, 0.15);
+        color: #fca5a5;
+        border: 1px solid rgba(181, 38, 58, 0.3);
+      }
+      .tag-g {
+        background: rgba(29, 107, 69, 0.15);
+        color: #6ee7b7;
+        border: 1px solid rgba(29, 107, 69, 0.3);
+      }
+      .tag-b {
+        background: rgba(26, 63, 111, 0.2);
+        color: #93c5fd;
+        border: 1px solid rgba(26, 63, 111, 0.4);
+      }
+      .tag-a {
+        background: rgba(200, 149, 47, 0.12);
+        color: var(--gold2);
+        border: 1px solid rgba(200, 149, 47, 0.25);
+      }
+
+      .gap-badge {
+        padding: 3px 12px;
+        background: rgba(200, 149, 47, 0.12);
+        border: 1px solid rgba(200, 149, 47, 0.3);
+        border-radius: 6px;
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: var(--gold2);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      /* ── REQUIREMENTS ── */
+      .req-item {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(10px, 1.4vw, 18px);
+        padding: clamp(10px, 1.3vw, 15px) clamp(12px, 1.6vw, 20px);
+        border-radius: 10px;
+        background: var(--ink2);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .req-icon {
+        font-size: clamp(18px, 2.5vw, 28px);
+        flex-shrink: 0;
+        line-height: 1;
+        margin-top: 2px;
+      }
+      .req-title {
+        font-size: clamp(12px, 1.4vw, 15px);
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 3px;
+      }
+      .req-desc {
+        font-size: clamp(10px, 1.1vw, 13px);
+        color: var(--slate2);
         line-height: 1.5;
       }
 
-      .model-card .stripe {
+      /* ── TITLE SLIDE ── */
+      .title-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+      }
+      .logo-text {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(52px, 9vw, 110px);
+        font-weight: 900;
+        line-height: 1;
+        color: var(--white);
+      }
+      .logo-text span {
+        color: var(--gold);
+      }
+      .tagline-ar {
+        font-size: clamp(16px, 2.2vw, 26px);
+        color: var(--slate2);
+        font-weight: 400;
+        margin-top: clamp(10px, 1.5vw, 20px);
+      }
+      .title-stats {
+        display: flex;
+        gap: clamp(20px, 4vw, 60px);
+        margin-top: clamp(28px, 4vw, 52px);
+        flex-wrap: wrap;
+      }
+      .divvv {
+        width: 1px;
+        background: rgba(200, 149, 47, 0.2);
+        align-self: stretch;
+      }
+      .bg-glow {
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
+        right: -10%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: clamp(200px, 35vw, 500px);
+        height: clamp(200px, 35vw, 500px);
+        background: radial-gradient(
+          circle,
+          rgba(200, 149, 47, 0.07) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
       }
 
-      /* ── AGENDA SLIDE ── */
-      .agenda-item {
-        display: flex;
-        align-items: center;
-        gap: clamp(12px, 2vw, 22px);
-        padding: clamp(10px, 1.5vw, 16px) clamp(14px, 2vw, 22px);
-        border-radius: 10px;
-        background: rgba(30, 45, 69, 0.5);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-        transition: all 0.2s;
-      }
-
-      .agenda-item:hover {
-        background: rgba(201, 153, 58, 0.06);
-        border-color: rgba(201, 153, 58, 0.2);
-      }
-
-      .agenda-num {
-        font-family: "JetBrains Mono", monospace;
-        font-size: clamp(18px, 2.5vw, 28px);
-        font-weight: 600;
-        color: rgba(201, 153, 58, 0.3);
-        min-width: 40px;
-      }
-
-      .agenda-text strong {
-        font-size: clamp(11px, 1.4vw, 15px);
-        color: var(--white);
-      }
-
-      .agenda-text span {
-        font-size: clamp(9px, 1.1vw, 12px);
-        color: var(--slate);
-      }
-
-      /* ── CONTRIBUTION ── */
-      .contrib-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: clamp(6px, 0.8vw, 10px) clamp(10px, 1.4vw, 16px);
-        border-left: 2px solid var(--gold);
-        background: rgba(201, 153, 58, 0.04);
-      }
-
-      .contrib-num {
-        font-family: "JetBrains Mono", monospace;
-        font-size: clamp(9px, 1.1vw, 12px);
-        color: var(--gold);
-        min-width: 24px;
-      }
-
-      .contrib-text {
-        font-size: clamp(9px, 1.2vw, 13px);
-        color: var(--slate-light);
-      }
-
-      /* ── TIMELINE BAR ── */
-      .timeline-bar-wrap {
-        display: flex;
-        gap: 4px;
-        align-items: flex-end;
-        justify-content: center;
-        height: 160px;
-      }
-
-      .tbar {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-      }
-
-      .tbar-fill {
-        width: clamp(44px, 5vw, 70px);
-        border-radius: 6px 6px 0 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: clamp(9px, 1vw, 11px);
-        font-weight: 600;
-        color: rgba(0, 0, 0, 0.7);
-        font-family: "JetBrains Mono", monospace;
-      }
-
-      .tbar-label {
-        font-size: clamp(8px, 0.9vw, 10px);
-        color: var(--slate);
-        text-align: center;
-      }
-
-      /* ── FLOW VERTICAL ── */
-      .vflow {
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-      }
-
-      .vflow-item {
-        background: rgba(30, 45, 69, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 8px;
-        padding: clamp(8px, 1.2vw, 14px) clamp(12px, 1.6vw, 20px);
-        text-align: center;
-      }
-
-      .vflow-item strong {
-        font-size: clamp(10px, 1.3vw, 14px);
-        color: var(--white);
-      }
-      .vflow-item span {
-        font-size: clamp(9px, 1.1vw, 12px);
-        color: var(--slate);
-        display: block;
-        margin-top: 2px;
-      }
-
-      .vflow-arrow {
-        text-align: center;
-        color: var(--gold);
-        font-size: clamp(12px, 1.5vw, 18px);
-        padding: 2px 0;
-      }
-
-      /* ── RESPONSIVE BREAKPOINTS ── */
-      @media (max-width: 768px) {
-        .grid-2 {
-          grid-template-columns: 1fr;
-        }
-        .grid-3 {
-          grid-template-columns: 1fr 1fr;
-        }
-        .grid-4 {
-          grid-template-columns: 1fr 1fr;
-        }
-        .nav {
-          gap: 10px;
-          padding: 8px 16px;
-        }
-        .title-stats {
-          gap: 16px;
-        }
-        .divider-v {
-          display: none;
-        }
-      }
-
-      @media (max-width: 500px) {
-        .grid-3 {
-          grid-template-columns: 1fr;
-        }
-        .grid-4 {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      /* ── SCROLLABLE CONTENT ── */
-      .scrollable {
+      /* scroll in long slides */
+      .scroll-inner {
         overflow-y: auto;
         overflow-x: hidden;
-        max-height: calc(100vh - 180px);
-        padding-right: 4px;
+        flex: 1;
+        padding-left: 2px;
       }
-
-      .scrollable::-webkit-scrollbar {
-        width: 3px;
+      .scroll-inner::-webkit-scrollbar {
+        width: 2px;
       }
-      .scrollable::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      .scrollable::-webkit-scrollbar-thumb {
-        background: rgba(201, 153, 58, 0.3);
+      .scroll-inner::-webkit-scrollbar-thumb {
+        background: rgba(200, 149, 47, 0.25);
         border-radius: 2px;
       }
 
-      /* ── THANK YOU ── */
-      .slide-thankyou {
+      /* bar chart for market */
+      .bar-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(6px, 1vw, 12px);
+      }
+      .bar-row {
+        display: flex;
         align-items: center;
+        gap: 12px;
+      }
+      .bar-label {
+        font-size: clamp(10px, 1.2vw, 13px);
+        color: var(--slate2);
+        min-width: clamp(90px, 12vw, 150px);
+        text-align: right;
+      }
+      .bar-track {
+        flex: 1;
+        height: clamp(18px, 2.5vw, 28px);
+        background: var(--ink3);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+      }
+      .bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-left: 8px;
+      }
+      .bar-fill span {
+        font-size: clamp(9px, 1.1vw, 12px);
+        font-weight: 700;
+        padding: 0 8px;
+        color: var(--ink);
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ── CLOSING ── */
+      .close-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         text-align: center;
-        background: var(--navy);
+        gap: clamp(12px, 2vw, 24px);
       }
-
-      .slide-thankyou .big-text {
-        font-family: "Playfair Display", serif;
-        font-size: clamp(48px, 10vw, 110px);
+      .big-ar {
+        font-family: "Tajawal", sans-serif;
+        font-size: clamp(56px, 10vw, 120px);
         font-weight: 900;
-        color: var(--white);
         line-height: 1;
+        color: var(--white);
       }
-
-      .slide-thankyou .big-text span {
+      .big-ar span {
         color: var(--gold);
       }
-
-      .ornament {
+      .orn {
         display: flex;
         align-items: center;
         gap: 16px;
         justify-content: center;
-        margin: 20px 0;
       }
-
-      .ornament-line {
+      .orn-line {
         height: 1px;
-        width: clamp(40px, 8vw, 100px);
+        width: clamp(40px, 6vw, 90px);
+      }
+      .orn-line.l {
+        background: linear-gradient(270deg, transparent, var(--gold));
+      }
+      .orn-line.r {
         background: linear-gradient(90deg, transparent, var(--gold));
       }
-
-      .ornament-line.right {
-        background: linear-gradient(90deg, var(--gold), transparent);
-      }
-
-      .ornament-diamond {
-        width: 8px;
-        height: 8px;
+      .orn-d {
+        width: 7px;
+        height: 7px;
         background: var(--gold);
         transform: rotate(45deg);
       }
 
-      /* keyboard hint */
-      .keyboard-hint {
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        color: rgba(148, 163, 184, 0.4);
-        letter-spacing: 1px;
-        pointer-events: none;
+      /* ── RESPONSIVE ── */
+      @media (max-width: 700px) {
+        .g2,
+        .g3,
+        .g4 {
+          grid-template-columns: 1fr;
+        }
+        .swot-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+        .title-stats {
+          gap: 16px;
+        }
+        .divvv {
+          display: none;
+        }
+        .comp-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 500px) {
+        .g2 {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="topbar"><div class="topbar-fill" id="topbarFill"></div></div>
+    <div id="progress"><div id="progress-fill"></div></div>
 
-    <div class="keyboard-hint">← → ARROWS / SWIPE</div>
-
-    <div class="slides-container" id="slidesContainer">
-      <!-- ══════════════════════════════════════
-         SLIDE 1: TITLE
-    ══════════════════════════════════════ -->
-      <div class="slide slide-title active" data-slide="0">
-        <div class="emblem">⚖️</div>
-        <h1>Legal<span class="title-accent">Mind</span></h1>
-        <p class="subtitle">AI-Powered Legal Assistant</p>
-        <p class="title-tagline">"Peace of Mind through Clarity"</p>
-        <div class="title-stats">
-          <div class="title-stat">
-            <div class="num">4</div>
-            <div class="lbl">AI Models</div>
-          </div>
-          <div class="divider-v"></div>
-          <div class="title-stat">
-            <div class="num">$0</div>
-            <div class="lbl">Total Cost</div>
-          </div>
-          <div class="divider-v"></div>
-          <div class="title-stat">
-            <div class="num">2</div>
-            <div class="lbl">Languages</div>
-          </div>
-          <div class="divider-v"></div>
-          <div class="title-stat">
-            <div class="num">12</div>
-            <div class="lbl">Contributions</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 2: AGENDA
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="1">
-        <div class="slide-header">
-          <span class="tag">01 — Overview</span>
-          <h2>Agenda</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-2" style="gap: clamp(8px, 1.2vw, 16px)">
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(6px, 1vw, 12px);
-            "
-          >
-            <div class="agenda-item">
-              <span class="agenda-num">01</span>
-              <div class="agenda-text">
-                <strong>Project Overview</strong><br /><span
-                  >Value proposition & target users</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">02</span>
-              <div class="agenda-text">
-                <strong>Model Stack</strong><br /><span
-                  >4 models + OCR fallback</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">03</span>
-              <div class="agenda-text">
-                <strong>System Architecture</strong><br /><span
-                  >Tech stack & component overview</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">04</span>
-              <div class="agenda-text">
-                <strong>Document Processing</strong><br /><span
-                  >Upload → chunk → embed pipeline</span
-                >
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(6px, 1vw, 12px);
-            "
-          >
-            <div class="agenda-item">
-              <span class="agenda-num">05</span>
-              <div class="agenda-text">
-                <strong>RAG Pipeline</strong><br /><span
-                  >Hybrid search & query flow</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">06</span>
-              <div class="agenda-text">
-                <strong>Contract Generation</strong><br /><span
-                  >RAG-grounded generation flow</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">07</span>
-              <div class="agenda-text">
-                <strong>Fallback & Resilience</strong><br /><span
-                  >Circuit breaker & backup chains</span
-                >
-              </div>
-            </div>
-            <div class="agenda-item">
-              <span class="agenda-num">08</span>
-              <div class="agenda-text">
-                <strong>Build Roadmap</strong><br /><span
-                  >10-12 week timeline</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 3: WHAT IS LEGALMIND
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="2">
-        <div class="slide-header">
-          <span class="tag">02 — Project Overview</span>
-          <h2>What is LegalMind?</h2>
-          <p>
-            An AI-powered legal companion for Arabic & English — beyond PDF
-            reading
-          </p>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-2">
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(6px, 1vw, 12px);
-            "
-          >
-            <div class="card">
-              <h3>⚡ Legal Chat</h3>
-              <p>
-                Free-form Q&A in Arabic & English, no upload required. Instant
-                legal clarity in your language.
-              </p>
-            </div>
-            <div class="card">
-              <h3>📄 Document Analysis</h3>
-              <p>
-                Upload PDFs → ask questions → get citation-backed answers. Every
-                answer traceable to source.
-              </p>
-            </div>
-            <div class="card green">
-              <h3>📋 Contract Generation</h3>
-              <p>
-                RAG-grounded contracts assembled from real legal text — no
-                hallucinated citations.
-              </p>
-            </div>
-            <div class="card green">
-              <h3>⚠️ Risk Detection</h3>
-              <p>
-                Auto-identify risky clauses with color-coded heatmap &
-                plain-language explanations.
-              </p>
-            </div>
-          </div>
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(6px, 1vw, 12px);
-            "
-          >
-            <div class="card blue">
-              <h3>🔍 Contract Comparison</h3>
-              <p>
-                Side-by-side clause comparison with risk highlights across
-                multiple documents.
-              </p>
-            </div>
-            <div class="card blue">
-              <h3>📅 Deadline Extraction</h3>
-              <p>
-                Auto-extract dates with timeline visualization and .ics calendar
-                export.
-              </p>
-            </div>
-            <div class="card">
-              <h3>✅ Compliance Checking</h3>
-              <p>
-                Verify contracts against 20 mandatory legal requirements
-                automatically.
-              </p>
-            </div>
-            <div class="card">
-              <h3>🖼️ Scanned PDF Support</h3>
-              <p>
-                Read scanned Arabic contracts via Gemini multimodal + OCR
-                fallback pipeline.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 4: WHY IT MATTERS
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="3">
-        <div class="slide-header">
-          <span class="tag">03 — Value Proposition</span>
-          <h2>Why This Project Matters</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-2">
-          <div class="card crimson">
-            <h3>❌ The Problem</h3>
-            <ul style="margin-top: 8px">
-              <li>Legal Arabic is among the most complex languages for AI</li>
-              <li>Existing tools are English-only or expensive</li>
-              <li>
-                No free tool provides citation-backed Arabic legal answers
-              </li>
-              <li>Scanned Arabic contracts unreadable by most AI systems</li>
-              <li>People sign contracts they don't understand → disputes</li>
-            </ul>
-          </div>
-          <div class="card green">
-            <h3>✅ Our Solution</h3>
-            <ul style="margin-top: 8px">
-              <li>Multi-model orchestration optimized for Arabic legal text</li>
-              <li>100% free — no credit card, no subscription</li>
-              <li>RAG with in-line citations — every answer traceable</li>
-              <li>Gemini multimodal + OCR fallback for scanned PDFs</li>
-              <li>Risk detection + deadline tracking = proactive AI</li>
-            </ul>
-          </div>
-        </div>
+    <div class="deck" id="deck">
+      <!-- ═══════════════════════════════
+  SLIDE 1 — TITLE
+═══════════════════════════════ -->
+      <div class="slide active" data-i="0">
+        <div class="bg-glow"></div>
         <div
           style="
-            margin-top: clamp(12px, 2vw, 24px);
-            padding: clamp(12px, 1.8vw, 20px);
-            background: rgba(201, 153, 58, 0.06);
-            border: 1px solid rgba(201, 153, 58, 0.25);
-            border-radius: 10px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
           "
         >
+          <p class="eyebrow">Graduation Project · 2026</p>
+          <div class="logo-text">Legal<span>Mind</span></div>
+          <p class="tagline-ar">
+            The AI revolution in Egyptian law<br />
+            <span style="font-size: 0.75em; color: var(--slate)"
+              >The smart legal assistant that turns complex texts into accurate
+              answers in seconds</span
+            >
+          </p>
+          <div class="rule" style="margin-top: clamp(16px, 2.5vw, 32px)"></div>
+          <div class="title-stats">
+            <div>
+              <div class="stat-big">73%</div>
+              <div class="stat-lbl">
+                of global law firms have adopted digital tools
+              </div>
+            </div>
+            <div class="divvv"></div>
+            <div>
+              <div class="stat-big">85%</div>
+              <div class="stat-lbl">
+                of legal professionals will use AI by 2026
+              </div>
+            </div>
+            <div class="divvv"></div>
+            <div>
+              <div class="stat-big">240x</div>
+              <div class="stat-lbl">faster than traditional manual search</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 2 — PROBLEM
+═══════════════════════════════ -->
+      <div class="slide" data-i="1">
+        <span class="snum">01</span>
+        <p class="eyebrow">The Problem</p>
+        <div class="headline">The <span class="g">Legal</span> Gap</div>
+        <div class="rule"></div>
+        <div
+          class="g3"
+          style="flex: 1; align-content: start; gap: clamp(10px, 1.5vw, 18px)"
+        >
+          <div class="card red" style="padding: clamp(16px, 2.2vw, 28px)">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              ⏱️
+            </div>
+            <div class="card-title">Time Wasted</div>
+            <div class="card-body">
+              Lawyers spend
+              <strong style="color: var(--white)">40% of their time</strong> on
+              legal research — hours stolen from actual client service.
+            </div>
+          </div>
+          <div class="card red">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              📚
+            </div>
+            <div class="card-title">Text Overload</div>
+            <div class="card-body">
+              Thousands of intertwined laws and regulations — constitution,
+              civil, criminal, commercial — impossible to master all of them.
+            </div>
+          </div>
+          <div class="card red">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              ⚠️
+            </div>
+            <div class="card-title">Risk of Error</div>
+            <div class="card-body">
+              Missing a recent legal amendment or a critical loophole can cost
+              the client their entire case.
+            </div>
+          </div>
+          <div class="card gold">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              💰
+            </div>
+            <div class="card-title">Cost Barrier</div>
+            <div class="card-body">
+              Current smart tools (Harvey AI, Clio) are
+              <strong style="color: var(--white)">paid and English-only</strong>
+              — they don't serve the Egyptian market.
+            </div>
+          </div>
+          <div class="card gold">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              🌍
+            </div>
+            <div class="card-title">Arabic Absence</div>
+            <div class="card-body">
+              There is no smart legal assistant
+              <strong style="color: var(--white)"
+                >specialized in Egyptian law</strong
+              >
+              in Arabic with reliable sources.
+            </div>
+          </div>
+          <div class="card gold">
+            <div style="font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px">
+              🔒
+            </div>
+            <div class="card-title">Lack of Trust</div>
+            <div class="card-body">
+              Existing tools produce answers
+              <strong style="color: var(--white)">without sources</strong> —
+              lawyers cannot verify them before a judge.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 3 — SOLUTION
+═══════════════════════════════ -->
+      <div class="slide" data-i="2">
+        <span class="snum">02</span>
+        <p class="eyebrow">The Solution</p>
+        <div class="headline">
+          What does <span class="g">LegalMind</span> offer?
+        </div>
+        <p class="sub">
+          A free AI platform specialized in Egyptian law — turning 240 minutes
+          of research into 2 minutes.
+        </p>
+        <div class="rule"></div>
+        <div
+          style="
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(10px, 1.5vw, 18px);
+            align-content: start;
+          "
+        >
+          <div
+            class="card gold"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">💬</span>
+            <div>
+              <div class="card-title">Natural Language Search</div>
+              <div class="card-body">
+                Ask as if asking an expert: "What is the penalty for tax evasion
+                under the new law?" — instant answer with legal article.
+              </div>
+            </div>
+          </div>
+          <div
+            class="card gold"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">📄</span>
+            <div>
+              <div class="card-title">Instant Contract Analysis</div>
+              <div class="card-body">
+                Upload any PDF contract and instantly detect legal loopholes and
+                risks — even if scanned.
+              </div>
+            </div>
+          </div>
+          <div
+            class="card blue"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">⚡</span>
+            <div>
+              <div class="card-title">Automatic Risk Detection</div>
+              <div class="card-body">
+                Identifies dangerous clauses with a colored heatmap and simple
+                explanation — no 20 years of experience needed.
+              </div>
+            </div>
+          </div>
+          <div
+            class="card blue"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">✍️</span>
+            <div>
+              <div class="card-title">Legal Document Generation</div>
+              <div class="card-body">
+                Request an employment, lease, or partnership contract —
+                generated from real legal texts, not fabricated language.
+              </div>
+            </div>
+          </div>
+          <div
+            class="card green"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">📅</span>
+            <div>
+              <div class="card-title">Automatic Deadline Extraction</div>
+              <div class="card-body">
+                Extracts all dates and periods from a contract and exports as
+                .ics calendar — never miss a deadline again.
+              </div>
+            </div>
+          </div>
+          <div
+            class="card green"
+            style="display: flex; gap: 12px; align-items: flex-start"
+          >
+            <span style="font-size: clamp(22px, 3vw, 34px)">🛡️</span>
+            <div>
+              <div class="card-title">Legal Compliance Check</div>
+              <div class="card-body">
+                Checks contracts against 20 mandatory requirements in Egyptian
+                law and alerts about missing terms.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 4 — MARKET & COMPETITORS
+═══════════════════════════════ -->
+      <div class="slide" data-i="3">
+        <span class="snum">03</span>
+        <p class="eyebrow">Market & Competitors</p>
+        <div class="headline">
+          The <span class="g">Competitive</span> Opportunity
+        </div>
+        <div class="rule"></div>
+        <div class="scroll-inner">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: clamp(7px, 1vw, 12px);
+              margin-bottom: clamp(14px, 2vw, 22px);
+            "
+          >
+            <div
+              style="
+                display: flex;
+                gap: clamp(10px, 1.5vw, 18px);
+                padding: 0 clamp(14px, 1.8vw, 22px);
+                font-size: clamp(9px, 1vw, 11px);
+                color: var(--slate);
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+              "
+            >
+              <span style="min-width: clamp(90px, 12vw, 150px)"
+                >Competitor</span
+              >
+              <span style="flex: 1">Description</span>
+              <span style="min-width: clamp(80px, 10vw, 130px)">Gap</span>
+            </div>
+            <div class="comp-row">
+              <span class="comp-name">Mohamy.ai</span>
+              <span class="comp-desc"
+                >Legal assistant for the Arab region (Egypt, Saudi, UAE) —
+                instant answers 24/7.</span
+              >
+              <div class="comp-tags">
+                <span class="tag tag-r">No sources</span
+                ><span class="tag tag-r">No contract analysis</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-name">Wkeel AI</span>
+              <span class="comp-desc"
+                >Arabic legal assistant for the Middle East — judicial search
+                and document drafting.</span
+              >
+              <div class="comp-tags">
+                <span class="tag tag-r">Paid</span
+                ><span class="tag tag-r">Not Egypt-specialized</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-name">Harvey AI</span>
+              <span class="comp-desc"
+                >Globally renowned for lawyers — advanced legal analysis and
+                drafting.</span
+              >
+              <div class="comp-tags">
+                <span class="tag tag-r">English only</span
+                ><span class="tag tag-r">Very expensive</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-name">Legalyze.ai</span>
+              <span class="comp-desc"
+                >AI tool for contract review and analysis.</span
+              >
+              <div class="comp-tags">
+                <span class="tag tag-r">English only</span
+                ><span class="tag tag-r">No Egyptian law support</span>
+              </div>
+            </div>
+            <div class="comp-row">
+              <span class="comp-name">ChatGPT / Claude</span>
+              <span class="comp-desc"
+                >General models used for legal questions.</span
+              >
+              <div class="comp-tags">
+                <span class="tag tag-r">No sources</span
+                ><span class="tag tag-r">Legal hallucination</span
+                ><span class="tag tag-r">Paid</span>
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              padding: clamp(14px, 2vw, 22px);
+              background: rgba(200, 149, 47, 0.07);
+              border: 1px solid rgba(200, 149, 47, 0.25);
+              border-radius: 12px;
+            "
+          >
+            <div
+              style="
+                font-size: clamp(11px, 1.3vw, 14px);
+                font-weight: 700;
+                color: var(--gold);
+                margin-bottom: 10px;
+              "
+            >
+              ⭐ Our decisive competitive advantage
+            </div>
+            <div class="g3" style="gap: clamp(8px, 1vw, 14px)">
+              <div
+                style="
+                  font-size: clamp(10px, 1.2vw, 13px);
+                  color: var(--slate2);
+                "
+              >
+                <strong
+                  style="
+                    color: var(--white);
+                    display: block;
+                    margin-bottom: 3px;
+                  "
+                  >Verified sources</strong
+                >Each answer is supported by a specific legal article that can
+                be verified.
+              </div>
+              <div
+                style="
+                  font-size: clamp(10px, 1.2vw, 13px);
+                  color: var(--slate2);
+                "
+              >
+                <strong
+                  style="
+                    color: var(--white);
+                    display: block;
+                    margin-bottom: 3px;
+                  "
+                  >Completely free</strong
+                >No credit card required — suitable for students, junior
+                lawyers, and startups.
+              </div>
+              <div
+                style="
+                  font-size: clamp(10px, 1.2vw, 13px);
+                  color: var(--slate2);
+                "
+              >
+                <strong
+                  style="
+                    color: var(--white);
+                    display: block;
+                    margin-bottom: 3px;
+                  "
+                  >Egypt specialized</strong
+                >Trained specifically on Egyptian law — constitution, civil,
+                criminal, commercial.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 5 — SWOT
+═══════════════════════════════ -->
+      <div class="slide" data-i="4">
+        <span class="snum">04</span>
+        <p class="eyebrow">Comprehensive Analysis</p>
+        <div class="headline"><span class="g">SWOT</span> Analysis</div>
+        <div class="rule"></div>
+        <div class="swot-grid">
+          <div class="swot-cell S">
+            <div class="swot-letter">S</div>
+            <div class="swot-tag">Strengths</div>
+            <ul class="swot-list">
+              <li>
+                Full specialization in Egyptian law — the only one in the market
+              </li>
+              <li>Answers backed by verifiable legal sources</li>
+              <li>100% free — no cost to the user</li>
+              <li>Supports scanned documents in Arabic</li>
+              <li>Works in both Arabic and English</li>
+            </ul>
+          </div>
+          <div class="swot-cell W">
+            <div class="swot-letter">W</div>
+            <div class="swot-tag">Weaknesses</div>
+            <ul class="swot-list">
+              <li>Legal database needs continuous updates</li>
+              <li>Relies on free cloud services — policies may change</li>
+              <li>Does not replace a lawyer — only complementary advice</li>
+              <li>Performance depends on the quality of uploaded documents</li>
+              <li>Small team — a graduation project in its early stage</li>
+            </ul>
+          </div>
+          <div class="swot-cell O">
+            <div class="swot-letter">O</div>
+            <div class="swot-tag">Opportunities</div>
+            <ul class="swot-list">
+              <li>73% of law firms are looking for digital tools</li>
+              <li>Egypt Vision 2030 and government digital transformation</li>
+              <li>Expansion to Gulf countries (Saudi Arabia, UAE)</li>
+              <li>Partnership with law schools and bar associations</li>
+              <li>Digitization of old legal archives</li>
+            </ul>
+          </div>
+          <div class="swot-cell T">
+            <div class="swot-letter">T</div>
+            <div class="swot-tag">Threats</div>
+            <ul class="swot-list">
+              <li>Entry of major global companies into the Egyptian market</li>
+              <li>Changes in free API policies (Google, HuggingFace)</li>
+              <li>AI regulations are still unstable</li>
+              <li>Resistance from some lawyers to adopt digital tools</li>
+              <li>Reliance on external data that may contain errors</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 6 — MARKET SIZE
+═══════════════════════════════ -->
+      <div class="slide" data-i="5">
+        <span class="snum">05</span>
+        <p class="eyebrow">Market Size & Users</p>
+        <div class="headline">Who <span class="g">benefits?</span></div>
+        <div class="rule"></div>
+        <div class="g2" style="flex: 1; align-content: start">
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: clamp(8px, 1.2vw, 16px);
+            "
+          >
+            <div class="card gold">
+              <div class="card-title">⚖️ Young Lawyers</div>
+              <div class="card-body">
+                They drown in contract reviews without enough experience —
+                LegalMind gives them the weapon of a seasoned lawyer.
+              </div>
+            </div>
+            <div class="card blue">
+              <div class="card-title">🏢 Small & Medium Enterprises</div>
+              <div class="card-body">
+                Can't afford a full-time legal consultant — they need to
+                understand the contracts they sign every day.
+              </div>
+            </div>
+            <div class="card green">
+              <div class="card-title">🎓 Law Students</div>
+              <div class="card-body">
+                Learn by interacting with real contracts — ask questions and get
+                explanations supported by articles.
+              </div>
+            </div>
+            <div class="card red">
+              <div class="card-title">👤 Ordinary Individuals</div>
+              <div class="card-body">
+                They sign lease and employment contracts they don't understand —
+                LegalMind translates legal Arabic into plain language.
+              </div>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: clamp(14px, 2vw, 24px);
+            "
+          >
+            <div
+              style="
+                padding: clamp(14px, 2vw, 22px);
+                background: var(--ink2);
+                border-radius: 12px;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+              "
+            >
+              <div
+                style="
+                  font-size: clamp(10px, 1.2vw, 13px);
+                  color: var(--slate);
+                  margin-bottom: 12px;
+                  text-transform: uppercase;
+                  letter-spacing: 2px;
+                "
+              >
+                Target segment size
+              </div>
+              <div class="bar-wrap">
+                <div class="bar-row">
+                  <span class="bar-label">Lawyers in Egypt</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      style="
+                        width: 75%;
+                        background: linear-gradient(
+                          90deg,
+                          var(--gold),
+                          var(--gold2)
+                        );
+                      "
+                    >
+                      <span>+100,000</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Law students</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      style="
+                        width: 90%;
+                        background: linear-gradient(90deg, #3b82f6, #60a5fa);
+                      "
+                    >
+                      <span>~200,000</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Small businesses</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      style="
+                        width: 100%;
+                        background: linear-gradient(90deg, #10b981, #6ee7b7);
+                      "
+                    >
+                      <span>+2.5 million</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="bar-row">
+                  <span class="bar-label">Ordinary individuals</span>
+                  <div class="bar-track">
+                    <div
+                      class="bar-fill"
+                      style="
+                        width: 100%;
+                        background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+                      "
+                    >
+                      <span>millions</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                padding: clamp(12px, 1.8vw, 20px);
+                background: rgba(200, 149, 47, 0.07);
+                border: 1px solid rgba(200, 149, 47, 0.25);
+                border-radius: 12px;
+                text-align: center;
+              "
+            >
+              <div class="stat-big">2031</div>
+              <div class="stat-lbl">
+                Expected growth of the Legal AI market in Egypt by
+              </div>
+              <div
+                style="
+                  font-size: clamp(10px, 1.2vw, 14px);
+                  color: var(--slate2);
+                  margin-top: 8px;
+                "
+              >
+                The market is in an early growth phase — the first mover gets
+                the largest share.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 7 — REQUIREMENTS
+═══════════════════════════════ -->
+      <div class="slide" data-i="6">
+        <span class="snum">06</span>
+        <p class="eyebrow">Implementation Requirements</p>
+        <div class="headline">
+          What do we need <span class="g">to execute?</span>
+        </div>
+        <p class="sub">A clear roadmap to turn the idea into a real product.</p>
+        <div class="rule"></div>
+        <div class="scroll-inner">
+          <div class="g2" style="gap: clamp(8px, 1.2vw, 14px)">
+            <div class="req-item">
+              <span class="req-icon">👥</span>
+              <div>
+                <div class="req-title">Team</div>
+                <div class="req-desc">
+                  Full-stack developer (Next.js + Node.js) · AI/ML developer ·
+                  Legal consultant to review content · UX designer.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">🗄️</span>
+              <div>
+                <div class="req-title">Legal database</div>
+                <div class="req-desc">
+                  100 legal articles · 30 standard clauses · 5 contract
+                  templates · 20 compliance conditions — sourced from the
+                  Legislation Authority and Ministry of Justice.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">🔑</span>
+              <div>
+                <div class="req-title">Accounts & APIs</div>
+                <div class="req-desc">
+                  Google AI Studio (free) · OpenRouter (free) · HuggingFace
+                  Spaces · MongoDB Atlas (free) · Redis Cloud.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">💻</span>
+              <div>
+                <div class="req-title">Technologies</div>
+                <div class="req-desc">
+                  Next.js · Node.js · LangChain · MongoDB Vector Search · BullMQ
+                  · Socket.io — all open source and free.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">⏱️</span>
+              <div>
+                <div class="req-title">Time</div>
+                <div class="req-desc">
+                  10 to 12 weeks for the first complete version — divided into 8
+                  stages from infrastructure to final polishing.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">💵</span>
+              <div>
+                <div class="req-title">Budget</div>
+                <div class="req-desc">
+                  <strong style="color: var(--gold)"
+                    >Approximately zero dollars</strong
+                  >
+                  during the development phase — all tools and models are free
+                  for students and researchers.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">🏛️</span>
+              <div>
+                <div class="req-title">Legal content</div>
+                <div class="req-desc">
+                  Review by a specialized lawyer to verify the accuracy of
+                  articles and clauses — the most important step to ensure
+                  reliability and credibility.
+                </div>
+              </div>
+            </div>
+            <div class="req-item">
+              <span class="req-icon">🎯</span>
+              <div>
+                <div class="req-title">Academic evaluation</div>
+                <div class="req-desc">
+                  Measure answer accuracy (RAG faithfulness) · Test on 100 real
+                  legal questions · Evaluate hallucination reduction.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════
+  SLIDE 8 — CLOSING
+═══════════════════════════════ -->
+      <div class="slide" data-i="7">
+        <div class="close-wrap">
+          <div>
+            <p class="eyebrow" style="text-align: center">
+              Graduation Project · 2026
+            </p>
+            <div class="big-ar">Thank <span>You</span></div>
+          </div>
+          <div class="orn">
+            <div class="orn-line l"></div>
+            <div class="orn-d"></div>
+            <div class="orn-line r"></div>
+          </div>
           <p
             style="
-              font-size: clamp(10px, 1.3vw, 14px);
-              color: var(--gold-pale);
+              font-size: clamp(14px, 1.8vw, 20px);
+              color: var(--slate2);
+              max-width: 500px;
+              text-align: center;
+              line-height: 1.7;
+            "
+          >
+            Any questions?
+          </p>
+          <div
+            style="
+              display: flex;
+              gap: clamp(8px, 1.5vw, 20px);
+              flex-wrap: wrap;
+              justify-content: center;
+              margin-top: clamp(8px, 1.5vw, 16px);
+            "
+          >
+            <div
+              style="
+                padding: 8px 18px;
+                border: 1px solid rgba(200, 149, 47, 0.3);
+                border-radius: 8px;
+                font-size: clamp(10px, 1.2vw, 13px);
+                color: var(--gold2);
+              "
+            >
+              🌐 legalmind-ppt.netlify.app
+            </div>
+            <div
+              style="
+                padding: 8px 18px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 8px;
+                font-size: clamp(10px, 1.2vw, 13px);
+                color: var(--slate2);
+              "
+            >
+              📧 contact@legalmind.com
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: clamp(16px, 2.5vw, 32px);
+              padding: clamp(12px, 1.8vw, 20px) clamp(16px, 2.5vw, 30px);
+              background: rgba(200, 149, 47, 0.06);
+              border: 1px solid rgba(200, 149, 47, 0.2);
+              border-radius: 12px;
+              max-width: 600px;
               text-align: center;
             "
           >
-            <strong style="color: var(--gold)">Research Gap:</strong> No
-            existing system combines Arabic RAG + citations + hierarchical
-            chunking + hybrid search + multi-model orchestration + contract
-            generation — all at $0. LegalMind fills this gap.
-          </p>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 5: MODEL STACK
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="4">
-        <div class="slide-header">
-          <span class="tag">04 — Model Stack</span>
-          <h2>The Model Stack</h2>
-          <p>4 models · 3 providers · $0 cost</p>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-4">
-          <div class="model-card">
-            <div
-              class="stripe"
-              style="background: linear-gradient(90deg, #3b82f6, transparent)"
-            ></div>
-            <div class="model-icon">🧠</div>
-            <div class="model-name">Gemini 2.5 Flash</div>
-            <div class="model-role">Primary LLM</div>
-            <div class="model-desc">
-              1M context · Multimodal · Thinking mode · Strong Arabic
-            </div>
-            <div
-              style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px"
-            >
-              <span class="badge badge-gold">FREE</span>
-              <span class="badge badge-blue">CLOUD</span>
-              <span class="badge badge-red">ARABIC</span>
-            </div>
-          </div>
-          <div class="model-card">
-            <div
-              class="stripe"
-              style="background: linear-gradient(90deg, #40916c, transparent)"
-            ></div>
-            <div class="model-icon">📖</div>
-            <div class="model-name">SILMA-Kashif-2B</div>
-            <div class="model-role">Arabic RAG</div>
-            <div class="model-desc">
-              #1 Arabic RAG · Citation support · Fine-tuned on 5,230 Egyptian
-              legal QA pairs
-            </div>
-            <div
-              style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px"
-            >
-              <span class="badge badge-gold">FREE</span>
-              <span class="badge badge-green">HF SPACES</span>
-            </div>
-          </div>
-          <div class="model-card">
-            <div
-              class="stripe"
-              style="background: linear-gradient(90deg, #c9993a, transparent)"
-            ></div>
-            <div class="model-icon">🔧</div>
-            <div class="model-name">Qwen3 480B</div>
-            <div class="model-role">Agent Layer</div>
-            <div class="model-desc">
-              Structured JSON extraction · Tool calling · 9 providers on
-              OpenRouter
-            </div>
-            <div
-              style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px"
-            >
-              <span class="badge badge-gold">FREE</span>
-              <span class="badge badge-blue">OPENROUTER</span>
-            </div>
-          </div>
-          <div class="model-card">
-            <div
-              class="stripe"
-              style="background: linear-gradient(90deg, #8b5cf6, transparent)"
-            ></div>
-            <div class="model-icon">🔢</div>
-            <div class="model-name">text-embedding-004</div>
-            <div class="model-role">Embeddings</div>
-            <div class="model-desc">
-              768-dim vectors · Arabic + English · MongoDB Atlas storage
-            </div>
-            <div
-              style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px"
-            >
-              <span class="badge badge-gold">FREE</span>
-              <span class="badge badge-purple">GOOGLE</span>
-            </div>
-          </div>
-        </div>
-        <div
-          style="
-            margin-top: clamp(10px, 1.5vw, 18px);
-            padding: clamp(10px, 1.3vw, 16px);
-            background: rgba(155, 28, 46, 0.1);
-            border: 1px solid rgba(155, 28, 46, 0.25);
-            border-radius: 8px;
-          "
-        >
-          <p style="font-size: clamp(9px, 1.1vw, 12px); color: var(--slate)">
-            <strong style="color: #fca5a5">+ OCR Fallback:</strong>
-            Arabic-Handwritten-OCR-4bit-v2 (HuggingFace Spaces) — 97.2% accuracy
-            for low-quality scanned PDFs
-          </p>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 6: ARCHITECTURE
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="5">
-        <div class="slide-header">
-          <span class="tag">05 — Architecture</span>
-          <h2>System Architecture</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-2" style="align-items: start">
-          <div class="vflow">
-            <div
-              class="vflow-item"
-              style="border-color: rgba(59, 130, 246, 0.3)"
-            >
-              <strong>🖥️ Next.js + Tailwind CSS</strong>
-              <span>Frontend — Chat UI, Dashboard, Document Library</span>
-            </div>
-            <div class="vflow-arrow">↓</div>
-            <div
-              class="vflow-item"
-              style="border-color: rgba(201, 153, 58, 0.3)"
-            >
-              <strong>⚙️ Express + Node.js</strong>
-              <span>Backend API — Auth, Routes, Orchestration</span>
-            </div>
-            <div class="vflow-arrow">↓</div>
-            <div class="grid-3" style="gap: 6px">
-              <div
-                class="vflow-item"
-                style="border-color: rgba(59, 130, 246, 0.2)"
-              >
-                <strong>🔀 Model Router</strong>
-                <span style="font-size: 10px">Routes to right model</span>
-              </div>
-              <div
-                class="vflow-item"
-                style="border-color: rgba(64, 145, 108, 0.2)"
-              >
-                <strong>🏷️ NER Pipeline</strong>
-                <span style="font-size: 10px">Wojood + Gemini</span>
-              </div>
-              <div
-                class="vflow-item"
-                style="border-color: rgba(155, 28, 46, 0.2)"
-              >
-                <strong>✅ Compliance</strong>
-                <span style="font-size: 10px">20 rules checker</span>
-              </div>
-            </div>
-            <div class="vflow-arrow">↓</div>
-            <div
-              class="vflow-item"
-              style="border-color: rgba(139, 92, 246, 0.3)"
-            >
-              <strong>🗄️ MongoDB Atlas</strong>
-              <span>Vector Search + Document Storage + Clause Library</span>
-            </div>
-          </div>
-          <div>
             <p
               style="
-                font-size: clamp(10px, 1.2vw, 13px);
-                color: var(--slate);
-                margin-bottom: clamp(8px, 1.2vw, 16px);
+                font-size: clamp(11px, 1.3vw, 14px);
+                color: var(--gold-pale);
+                font-style: italic;
+                line-height: 1.7;
               "
             >
-              Tech Stack
+              "The smart legal assistant that turns complex texts into accurate
+              answers in seconds"
             </p>
-            <table class="styled-table">
-              <thead>
-                <tr>
-                  <th>Layer</th>
-                  <th>Technology</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Frontend</strong></td>
-                  <td>Next.js + Tailwind CSS</td>
-                </tr>
-                <tr>
-                  <td><strong>Backend</strong></td>
-                  <td>Node.js + Express</td>
-                </tr>
-                <tr>
-                  <td><strong>Auth</strong></td>
-                  <td>NextAuth.js</td>
-                </tr>
-                <tr>
-                  <td><strong>AI Orchestration</strong></td>
-                  <td>LangChain.js</td>
-                </tr>
-                <tr>
-                  <td><strong>Database</strong></td>
-                  <td>MongoDB Atlas</td>
-                </tr>
-                <tr>
-                  <td><strong>NER</strong></td>
-                  <td>SinaLab/ArabicWojood</td>
-                </tr>
-                <tr>
-                  <td><strong>Validation</strong></td>
-                  <td>Zod</td>
-                </tr>
-                <tr>
-                  <td><strong>Queue</strong></td>
-                  <td>BullMQ + Socket.io</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 7: DOC PROCESSING FLOW
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="6">
-        <div class="slide-header">
-          <span class="tag">06 — Data Flow</span>
-          <h2>Flow 1: Document Upload & Processing</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            gap: clamp(6px, 0.9vw, 12px);
-          "
-        >
-          <div class="flow-step">
-            <div class="flow-num">📄</div>
-            <div class="flow-content">
-              <strong>User uploads PDF</strong>
-              <span>Digital or scanned Arabic/English contract</span>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">01</div>
-            <div class="flow-content">
-              <strong>Process Document</strong>
-              <span
-                >Digital PDF →
-                <code
-                  style="
-                    color: var(--gold-bright);
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 0.9em;
-                  "
-                  >pdf-parse</code
-                >
-                extracts text &nbsp;|&nbsp; Scanned PDF → Gemini 2.5 Flash reads
-                images directly &nbsp;|&nbsp; Flash fails? → Arabic OCR fallback
-                on HF Spaces</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">02</div>
-            <div class="flow-content">
-              <strong>Hierarchical Chunking</strong>
-              <span
-                >Parent chunks (full articles/clauses) + Child chunks
-                (paragraphs) — preserves legal document structure with metadata:
-                clause number, article ref, page, parties, jurisdiction</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">03</div>
-            <div class="flow-content">
-              <strong>Create Embeddings</strong>
-              <span
-                >text-embedding-004 → convert chunks to 768-dim vectors → store
-                vectors + metadata in MongoDB Atlas Vector Search</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-num">04</div>
-            <div class="flow-content">
-              <strong>Agent Analysis (async)</strong>
-              <span
-                >Qwen3 Coder 480B → risk detection + deadline extraction →
-                validated JSON via Zod → stored in MongoDB</span
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 8: RAG QUERY FLOW
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="7">
-        <div class="slide-header">
-          <span class="tag">07 — RAG Pipeline</span>
-          <h2>Flow 2: RAG Query Pipeline</h2>
-          <p>User asks a question → citation-backed answer</p>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="grid-2">
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(6px, 1vw, 12px);
-            "
-          >
-            <div class="flow-step">
-              <div class="flow-num">01</div>
-              <div class="flow-content">
-                <strong>Embed Question</strong>
-                <span
-                  >text-embedding-004 converts question to 768-dim vector</span
-                >
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="flow-num">02</div>
-              <div class="flow-content">
-                <strong>Hybrid Search</strong>
-                <span
-                  >Dense vector search (semantic) + Sparse BM25 (keyword exact)
-                  → Reciprocal Rank Fusion merges results → fetch child + parent
-                  chunks</span
-                >
-              </div>
-            </div>
-            <div class="flow-step">
-              <div class="flow-num">03</div>
-              <div class="flow-content">
-                <strong>Model Routing</strong>
-                <span
-                  >Route to optimal model based on query type & language</span
-                >
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: clamp(8px, 1.2vw, 14px);
-            "
-          >
-            <div class="card green">
-              <h3>🇸🇦 Arabic + Document Context</h3>
-              <p>
-                <strong style="color: var(--white)">→ SILMA-Kashif-2B</strong>
-              </p>
-              <p>Citation-backed answer in Arabic</p>
-            </div>
-            <div class="card blue">
-              <h3>🧠 Complex Legal Reasoning</h3>
-              <p>
-                <strong style="color: var(--white)">→ Gemini 2.5 Flash</strong>
-              </p>
-              <p>Deep analysis with thinking mode</p>
-            </div>
-            <div class="card">
-              <h3>🔧 Agent Task (Extract/Tag)</h3>
-              <p>
-                <strong style="color: var(--white)">→ Qwen3 Coder 480B</strong>
-              </p>
-              <p>Structured JSON output, validated by Zod</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 9: CONTRACT GENERATION
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="8">
-        <div class="slide-header">
-          <span class="tag">08 — Contract Generation</span>
-          <h2>Flow 3: RAG-Grounded Generation</h2>
-          <p style="color: var(--gold)">
-            Key innovation: contracts assembled from REAL legal text — not
-            hallucinated
-          </p>
-        </div>
-        <div class="gold-rule"></div>
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            gap: clamp(8px, 1.2vw, 16px);
-          "
-        >
-          <div
-            style="
-              padding: clamp(10px, 1.4vw, 16px);
-              background: rgba(201, 153, 58, 0.08);
-              border: 1px solid rgba(201, 153, 58, 0.2);
-              border-radius: 8px;
-              font-size: clamp(10px, 1.3vw, 14px);
-              color: var(--gold-pale);
-              text-align: center;
-            "
-          >
-            💬 User: "Create an Arabic employment contract under Egyptian
-            law..."
-          </div>
-          <div class="grid-4" style="gap: clamp(6px, 1vw, 12px)">
-            <div class="card" style="border-color: rgba(139, 92, 246, 0.3)">
-              <div
-                style="font-size: clamp(18px, 2.5vw, 28px); margin-bottom: 8px"
-              >
-                📚
-              </div>
-              <h3>Step 1 — Retrieve</h3>
-              <p>
-                Vector search → contract template + law articles + standard
-                clauses from Legal Clause Library
-              </p>
-            </div>
-            <div class="card blue">
-              <div
-                style="font-size: clamp(18px, 2.5vw, 28px); margin-bottom: 8px"
-              >
-                ✍️
-              </div>
-              <h3>Step 2 — Generate</h3>
-              <p>
-                Gemini 2.5 Flash generates contract. 1M context fits ALL
-                retrieved context → no hallucinated citations
-              </p>
-            </div>
-            <div class="card green">
-              <div
-                style="font-size: clamp(18px, 2.5vw, 28px); margin-bottom: 8px"
-              >
-                ✅
-              </div>
-              <h3>Step 3 — Validate</h3>
-              <p>
-                SILMA-Kashif-2B validates Arabic: mandatory clauses present?
-                Legal terminology correct?
-              </p>
-            </div>
-            <div class="card">
-              <div
-                style="font-size: clamp(18px, 2.5vw, 28px); margin-bottom: 8px"
-              >
-                🗂️
-              </div>
-              <h3>Step 4 — Extract</h3>
-              <p>
-                Qwen3 Coder extracts metadata → Zod validates JSON → stored in
-                MongoDB
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 10: FALLBACK & RESILIENCE
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="9">
-        <div class="slide-header">
-          <span class="tag">09 — Resilience</span>
-          <h2>Fallback & Resilience</h2>
-          <p>Every model has a backup — the system never fully goes down</p>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="scrollable">
-          <table class="styled-table">
-            <thead>
-              <tr>
-                <th>Role</th>
-                <th>Primary</th>
-                <th>Fallback 1</th>
-                <th>Fallback 2</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Primary LLM</strong></td>
-                <td>Gemini 2.5 Flash</td>
-                <td>Gemma 4 31B (OpenRouter)</td>
-                <td>Nemotron Nano 12B VL</td>
-              </tr>
-              <tr>
-                <td><strong>Arabic RAG Q&A</strong></td>
-                <td>SILMA-Kashif (HF Spaces)</td>
-                <td>SILMA-Kashif (Ollama local)</td>
-                <td>Cohere Command R7B</td>
-              </tr>
-              <tr>
-                <td><strong>Arabic Validation</strong></td>
-                <td>SILMA-Kashif (HF Spaces)</td>
-                <td>Cohere Command R7B</td>
-                <td>Gemini Flash (EN check)</td>
-              </tr>
-              <tr>
-                <td><strong>Contract Generation</strong></td>
-                <td>Gemini Flash (RAG-grounded)</td>
-                <td>Gemma 4 31B</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><strong>Agent Tasks</strong></td>
-                <td>Qwen3 Coder 480B</td>
-                <td>Gemini Flash (reuse)</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><strong>Embeddings</strong></td>
-                <td>text-embedding-004</td>
-                <td>BGE-M3 (self-hosted)</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td><strong>Arabic OCR</strong></td>
-                <td>Gemini Flash (1-step)</td>
-                <td>Arabic-OCR-4bit (HF Spaces)</td>
-                <td>Arabic-EN-OCR-v3 (local)</td>
-              </tr>
-            </tbody>
-          </table>
-          <div
-            style="
-              margin-top: clamp(10px, 1.5vw, 18px);
-              display: flex;
-              flex-wrap: wrap;
-              gap: clamp(8px, 1.2vw, 14px);
-            "
-          >
-            <div class="card" style="flex: 1; min-width: 160px">
-              <h3>🔑 Key Pool Manager</h3>
-              <p>3 API keys, round-robin rotation to maximize rate limits</p>
-            </div>
-            <div class="card" style="flex: 1; min-width: 160px">
-              <h3>🔄 Retry + Backoff</h3>
-              <p>Exponential backoff with jitter on transient failures</p>
-            </div>
-            <div class="card" style="flex: 1; min-width: 160px">
-              <h3>⚡ Circuit Breaker</h3>
-              <p>opossum — opens circuit on repeated failures, auto-recovers</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 11: ROADMAP
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="10">
-        <div class="slide-header">
-          <span class="tag">10 — Build Roadmap</span>
-          <h2>10–12 Week Build Roadmap</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            gap: clamp(5px, 0.7vw, 9px);
-            margin-bottom: clamp(14px, 2vw, 24px);
-          "
-        >
-          <div class="flow-step">
-            <div
-              class="flow-num"
-              style="
-                background: linear-gradient(135deg, #40916c, #2d6a4f);
-                font-size: 10px;
-              "
-            >
-              T1–3
-            </div>
-            <div class="flow-content">
-              <strong>Foundations (4-6 days)</strong
-              ><span
-                >Accounts + Infrastructure · Project Skeleton · Legal Clause
-                Library Data (100 articles, 30 clauses, 5 templates)</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div
-              class="flow-num"
-              style="
-                background: linear-gradient(135deg, #c9993a, #a37828);
-                font-size: 10px;
-              "
-            >
-              T4–5
-            </div>
-            <div class="flow-content">
-              <strong>Core Backend + RAG Pipeline (3 weeks)</strong
-              ><span
-                >Model Router · Key Pool · Auth · PDF Upload · Embedding
-                Pipeline · Hierarchical chunking · Hybrid search</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div
-              class="flow-num"
-              style="
-                background: linear-gradient(135deg, #c9993a, #a37828);
-                font-size: 10px;
-              "
-            >
-              T6
-            </div>
-            <div class="flow-content">
-              <strong>Agents + Job Queue (1.5 weeks)</strong
-              ><span
-                >Zod validation · Risk agent · Deadline agent · BullMQ +
-                Socket.io real-time updates</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div
-              class="flow-num"
-              style="
-                background: linear-gradient(135deg, #dd6b20, #b7511a);
-                font-size: 10px;
-              "
-            >
-              T7
-            </div>
-            <div class="flow-content">
-              <strong>Advanced Features (2 weeks)</strong
-              ><span
-                >Contract generation · Comparison dashboard · Risk heatmap ·
-                Timeline · Multi-document queries</span
-              >
-            </div>
-          </div>
-          <div class="flow-step">
-            <div
-              class="flow-num"
-              style="
-                background: linear-gradient(135deg, #c42840, #9b1c2e);
-                font-size: 10px;
-              "
-            >
-              T8
-            </div>
-            <div class="flow-content">
-              <strong>Production Hardening + Full UI (1.5 weeks)</strong
-              ><span
-                >Circuit breaker · Confidence scoring · Audit trail · Bilingual
-                UI polish · Demo prep</span
-              >
-            </div>
-          </div>
-        </div>
-        <div class="timeline-bar-wrap">
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #40916c; height: 30px">
-              4-6d
-            </div>
-            <div class="tbar-label">T1-3</div>
-          </div>
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #c9993a; height: 90px">
-              1.5w
-            </div>
-            <div class="tbar-label">T4</div>
-          </div>
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #c9993a; height: 90px">
-              1.5w
-            </div>
-            <div class="tbar-label">T5</div>
-          </div>
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #c9993a; height: 90px">
-              1.5w
-            </div>
-            <div class="tbar-label">T6</div>
-          </div>
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #dd6b20; height: 130px">
-              2w
-            </div>
-            <div class="tbar-label">T7</div>
-          </div>
-          <div class="tbar">
-            <div class="tbar-fill" style="background: #c42840; height: 90px">
-              1.5w
-            </div>
-            <div class="tbar-label">T8</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 12: THESIS CONTRIBUTIONS
-    ══════════════════════════════════════ -->
-      <div class="slide" data-slide="11">
-        <div class="slide-header">
-          <span class="tag">11 — Academic Contributions</span>
-          <h2>12 Thesis-Worthy Contributions</h2>
-        </div>
-        <div class="gold-rule"></div>
-        <div class="scrollable">
-          <div class="grid-2" style="gap: clamp(5px, 0.7vw, 10px)">
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                gap: clamp(4px, 0.6vw, 8px);
-              "
-            >
-              <div class="contrib-item">
-                <span class="contrib-num">01</span
-                ><span class="contrib-text"
-                  >Multi-model Arabic legal AI orchestration</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">02</span
-                ><span class="contrib-text"
-                  >Hierarchical RAG with parent-child chunking</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">03</span
-                ><span class="contrib-text"
-                  >Hybrid dense + sparse search for legal documents</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">04</span
-                ><span class="contrib-text"
-                  >Cross-document legal intelligence</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">05</span
-                ><span class="contrib-text"
-                  >RAG with in-line source citations via Kashif</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">06</span
-                ><span class="contrib-text"
-                  >Fine-tuned Arabic RAG model on eg-legal-qa dataset</span
-                >
-              </div>
-            </div>
-            <div
-              style="
-                display: flex;
-                flex-direction: column;
-                gap: clamp(4px, 0.6vw, 8px);
-              "
-            >
-              <div class="contrib-item">
-                <span class="contrib-num">07</span
-                ><span class="contrib-text"
-                  >Automatic risk detection + deadline extraction agents</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">08</span
-                ><span class="contrib-text">Contract comparison dashboard</span>
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">09</span
-                ><span class="contrib-text"
-                  >Visual risk heatmap on legal documents</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">10</span
-                ><span class="contrib-text"
-                  >Circuit breaker + fallback routing for AI resilience</span
-                >
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">11</span
-                ><span class="contrib-text">Audit trail for AI decisions</span>
-              </div>
-              <div class="contrib-item">
-                <span class="contrib-num">12</span
-                ><span class="contrib-text"
-                  >RAG faithfulness evaluation methodology</span
-                >
-              </div>
-            </div>
-          </div>
-          <div
-            style="
-              margin-top: clamp(10px, 1.5vw, 20px);
-              display: flex;
-              gap: clamp(8px, 1.2vw, 16px);
-              flex-wrap: wrap;
-            "
-          >
-            <div class="card" style="flex: 1; min-width: 200px">
-              <h3>📊 Evaluation & Benchmarks</h3>
-              <p>
-                RAG faithfulness measurement · retrieval relevance metrics ·
-                hallucination detection — proving the system works
-              </p>
-            </div>
-            <div class="card green" style="flex: 1; min-width: 200px">
-              <h3>🎓 Fine-Tuned Model</h3>
-              <p>
-                SILMA-Kashif-2B fine-tuned on 5,230 Egyptian legal QA pairs —
-                improved citation accuracy & legal terminology
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ══════════════════════════════════════
-         SLIDE 13: THANK YOU
-    ══════════════════════════════════════ -->
-      <div class="slide slide-thankyou" data-slide="12">
-        <div class="big-text">Thank<br /><span>You</span></div>
-        <div class="ornament">
-          <div class="ornament-line"></div>
-          <div class="ornament-diamond"></div>
-          <div class="ornament-line right"></div>
-        </div>
-        <p
-          style="
-            font-size: clamp(14px, 2vw, 20px);
-            color: var(--slate);
-            margin-bottom: clamp(20px, 3vw, 36px);
-          "
-        >
-          Questions & Discussion
-        </p>
-        <div
-          style="
-            display: flex;
-            justify-content: center;
-            gap: clamp(10px, 2vw, 24px);
-            flex-wrap: wrap;
-          "
-        >
-          <span
-            class="badge badge-blue"
-            style="padding: 6px 14px; font-size: 12px"
-            >Gemini Flash — Reasoning</span
-          >
-          <span
-            class="badge badge-green"
-            style="padding: 6px 14px; font-size: 12px"
-            >SILMA-Kashif — Arabic RAG</span
-          >
-          <span
-            class="badge badge-gold"
-            style="padding: 6px 14px; font-size: 12px"
-            >Qwen3 Coder — Agents</span
-          >
-          <span
-            class="badge badge-purple"
-            style="padding: 6px 14px; font-size: 12px"
-            >Embeddings — Vectors</span
-          >
-        </div>
-        <p
-          style="
-            font-size: clamp(11px, 1.3vw, 14px);
-            color: rgba(148, 163, 184, 0.4);
-            margin-top: clamp(16px, 2.5vw, 32px);
-            font-style: italic;
-          "
-        >
-          LegalMind — RAG-grounded · Citation-backed · Fallback-resilient · $0
-          cost
-        </p>
       </div>
     </div>
 
-    <!-- NAVIGATION -->
-    <nav class="nav">
-      <button id="btnPrev" title="Previous">←</button>
-      <div class="progress-dots" id="progressDots"></div>
-      <span class="slide-counter" id="slideCounter">1 / 13</span>
-      <button id="btnNext" title="Next">→</button>
-    </nav>
+    <div id="nav">
+      <button id="prev">→</button>
+      <div class="dots" id="dots"></div>
+      <span id="counter">1 / 8</span>
+      <button id="next">←</button>
+    </div>
 
     <script>
-      const slides = document.querySelectorAll(".slide");
-      const total = slides.length;
-      let current = 0;
-      let isAnimating = false;
+      const slides = [...document.querySelectorAll(".slide")];
+      const N = slides.length;
+      let cur = 0,
+        busy = false;
 
-      const dotsContainer = document.getElementById("progressDots");
-      const counter = document.getElementById("slideCounter");
-      const topbarFill = document.getElementById("topbarFill");
+      const dotsEl = document.getElementById("dots");
+      const cEl = document.getElementById("counter");
+      const pFill = document.getElementById("progress-fill");
 
-      // Build dots
       slides.forEach((_, i) => {
-        const dot = document.createElement("div");
-        dot.className = "dot" + (i === 0 ? " active" : "");
-        dot.addEventListener("click", () => goTo(i));
-        dotsContainer.appendChild(dot);
+        const d = document.createElement("div");
+        d.className = "dot" + (i === 0 ? " on" : "");
+        d.onclick = () => go(i);
+        dotsEl.appendChild(d);
       });
 
-      function updateUI() {
-        document.querySelectorAll(".dot").forEach((d, i) => {
-          d.classList.toggle("active", i === current);
-        });
-        counter.textContent = `${current + 1} / ${total}`;
-        topbarFill.style.width = `${((current + 1) / total) * 100}%`;
+      function ui() {
+        document
+          .querySelectorAll(".dot")
+          .forEach((d, i) => d.classList.toggle("on", i === cur));
+        cEl.textContent = `${cur + 1} / ${N}`;
+        pFill.style.width = `${((cur + 1) / N) * 100}%`;
       }
 
-      function goTo(index) {
-        if (isAnimating || index === current || index < 0 || index >= total)
-          return;
-        isAnimating = true;
-
-        const prev = slides[current];
-        const next = slides[index];
-
+      function go(to) {
+        if (busy || to === cur || to < 0 || to >= N) return;
+        busy = true;
+        const prev = slides[cur];
         prev.classList.add("exit");
-        setTimeout(() => {
-          prev.classList.remove("active", "exit");
-        }, 600);
-
-        next.classList.add("active");
-        current = index;
-        updateUI();
-
-        setTimeout(() => {
-          isAnimating = false;
-        }, 650);
+        setTimeout(() => prev.classList.remove("active", "exit"), 550);
+        slides[to].classList.add("active");
+        cur = to;
+        ui();
+        setTimeout(() => (busy = false), 600);
       }
 
-      document
-        .getElementById("btnNext")
-        .addEventListener("click", () => goTo(current + 1));
-      document
-        .getElementById("btnPrev")
-        .addEventListener("click", () => goTo(current - 1));
+      document.getElementById("next").onclick = () => go(cur - 1);
+      document.getElementById("prev").onclick = () => go(cur + 1);
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ")
-          goTo(current + 1);
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") goTo(current - 1);
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") go(cur + 1);
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") go(cur - 1);
       });
 
-      // Touch / swipe
-      let touchStartX = 0;
-      let touchStartY = 0;
+      let tx = 0,
+        ty = 0;
       document.addEventListener(
         "touchstart",
         (e) => {
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
+          tx = e.touches[0].clientX;
+          ty = e.touches[0].clientY;
         },
         { passive: true },
       );
-
       document.addEventListener(
         "touchend",
         (e) => {
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
-            if (dx < 0) goTo(current + 1);
-            else goTo(current - 1);
-          }
+          const dx = e.changedTouches[0].clientX - tx;
+          const dy = e.changedTouches[0].clientY - ty;
+          if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40)
+            dx < 0 ? go(cur + 1) : go(cur - 1);
         },
         { passive: true },
       );
 
-      updateUI();
+      ui();
     </script>
   </body>
 </html>
