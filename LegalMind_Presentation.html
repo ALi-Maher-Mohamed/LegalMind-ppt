@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalMind — Project Presentation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --accent: #e53e3e;
+            --gold: #d69e2e;
+            --green: #38a169;
+            --blue: #3182ce;
+            --light-bg: #f7fafc;
+        }
+        .reveal {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: none;
+        }
+        .reveal h1 {
+            font-size: 2.2em;
+        }
+        .reveal h2 {
+            font-size: 1.6em;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .reveal h3 {
+            font-size: 1.2em;
+            color: var(--blue);
+        }
+        .reveal section {
+            text-align: left;
+        }
+        .reveal .center {
+            text-align: center;
+        }
+        .reveal table {
+            font-size: 0.7em;
+            margin: 10px auto;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .reveal table th {
+            background: var(--primary);
+            color: white;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        .reveal table td {
+            padding: 6px 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .reveal table tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.65em;
+            font-weight: 700;
+            color: white;
+            vertical-align: middle;
+        }
+        .badge-primary { background: var(--primary); }
+        .badge-accent { background: var(--accent); }
+        .badge-green { background: var(--green); }
+        .badge-gold { background: var(--gold); }
+        .badge-blue { background: var(--blue); }
+        .flow-box {
+            background: var(--light-bg);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 6px 0;
+            font-size: 0.75em;
+            position: relative;
+        }
+        .flow-box.highlight {
+            border-color: var(--accent);
+            background: #fff5f5;
+        }
+        .flow-box.green {
+            border-color: var(--green);
+            background: #f0fff4;
+        }
+        .flow-box.blue {
+            border-color: var(--blue);
+            background: #ebf8ff;
+        }
+        .arrow-down {
+            text-align: center;
+            font-size: 1.5em;
+            color: var(--primary);
+            margin: 2px 0;
+        }
+        .model-card {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+        .model-card.gemini { border-left-color: var(--blue); }
+        .model-card.silma { border-left-color: var(--green); }
+        .model-card.qwen { border-left-color: var(--gold); }
+        .model-card.embed { border-left-color: #805ad5; }
+        .model-card.ocr { border-left-color: var(--accent); }
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.6em;
+            font-weight: 600;
+            margin: 2px;
+        }
+        .tag-free { background: #f0fff4; color: var(--green); border: 1px solid var(--green); }
+        .tag-cloud { background: #ebf8ff; color: var(--blue); border: 1px solid var(--blue); }
+        .tag-local { background: #fefcbf; color: #975a16; border: 1px solid #d69e2e; }
+        .tag-arabic { background: #fff5f5; color: var(--accent); border: 1px solid var(--accent); }
+        .two-col {
+            display: flex;
+            gap: 20px;
+        }
+        .two-col > div {
+            flex: 1;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 12px;
+        }
+        .stat-box .number {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-box .label {
+            font-size: 0.7em;
+            color: #718096;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 6px 0;
+            font-size: 0.72em;
+        }
+        .timeline-dot {
+            min-width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-top: 4px;
+            margin-right: 10px;
+        }
+        .dot-green { background: var(--green); }
+        .dot-yellow { background: var(--gold); }
+        .dot-orange { background: #dd6b20; }
+        .dot-red { background: var(--accent); }
+        .fallback-table td:first-child {
+            font-weight: 700;
+        }
+        .small { font-size: 0.65em; }
+        .reveal pre {
+            width: 100%;
+            font-size: 0.55em;
+        }
+        .thesis-item {
+            background: var(--light-bg);
+            border-left: 4px solid var(--gold);
+            padding: 8px 14px;
+            margin: 5px 0;
+            font-size: 0.72em;
+        }
+        .slide-number {
+            font-size: 0.6em;
+            color: #a0aec0;
+        }
+        .title-slide h1 {
+            font-size: 2.8em !important;
+            margin-bottom: 0.2em;
+        }
+        .title-slide .subtitle {
+            font-size: 1.2em;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .title-slide .meta {
+            font-size: 0.8em;
+            color: #718096;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ -->
+<!-- SLIDE 1: Title -->
+<!-- ============================================================ -->
+<section class="title-slide center">
+    <h1>⚖️ LegalMind</h1>
+    <div class="subtitle">AI-Powered Legal Assistant</div>
+    <p style="font-size:0.9em; color:#4a5568; margin-top:15px;">Models · System Architecture · Data Flow</p>
+    <div class="meta">Graduation Project — Project Review Meeting</div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2: Agenda -->
+<!-- ============================================================ -->
+<section>
+    <h2>Agenda</h2>
+    <div class="two-col">
+        <div>
+            <div class="flow-box blue">1️⃣ Project Overview & Value Proposition</div>
+            <div class="flow-box blue">2️⃣ The 4 Models + OCR Fallback</div>
+            <div class="flow-box blue">3️⃣ System Architecture</div>
+            <div class="flow-box blue">4️⃣ Document Processing Flow</div>
+        </div>
+        <div>
+            <div class="flow-box green">5️⃣ RAG Pipeline & Query Flow</div>
+            <div class="flow-box green">6️⃣ Contract Generation Flow</div>
+            <div class="flow-box green">7️⃣ Fallback & Resilience</div>
+            <div class="flow-box green">8️⃣ Build Roadmap & Timeline</div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3: Project Overview -->
+<!-- ============================================================ -->
+<section>
+    <h2>What is LegalMind?</h2>
+    <p style="font-size:0.85em;">An <strong>AI-powered legal assistant</strong> that goes beyond PDF reading — a complete legal companion for Arabic & English.</p>
+    <br>
+    <div class="two-col">
+        <div>
+            <h3>Core Value</h3>
+            <p style="font-size:0.8em; color:var(--accent); font-weight:700;">"Peace of Mind through Clarity"</p>
+            <p style="font-size:0.72em;">Users understand, create, compare, and manage legal documents through natural conversation.</p>
+        </div>
+        <div>
+            <h3>Target Users</h3>
+            <ul style="font-size:0.72em;">
+                <li>Junior lawyers & legal students</li>
+                <li>Freelancers & SME owners</li>
+                <li>Anyone handling contracts without a legal department</li>
+            </ul>
+        </div>
+    </div>
+    <br>
+    <div style="display:flex; justify-content:space-around; text-align:center;">
+        <div class="stat-box"><div class="number">4</div><div class="label">AI Models</div></div>
+        <div class="stat-box"><div class="number">$0</div><div class="label">Total Cost</div></div>
+        <div class="stat-box"><div class="number">2</div><div class="label">Languages (AR + EN)</div></div>
+        <div class="stat-box"><div class="number">12</div><div class="label">Thesis Contributions</div></div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4: Key Features -->
+<!-- ============================================================ -->
+<section>
+    <h2>Key Features</h2>
+    <div class="two-col">
+        <div>
+            <div class="flow-box highlight"><strong>Legal Chat</strong> — Free-form Q&A in Arabic & English, no upload needed</div>
+            <div class="flow-box"><strong>Document Analysis</strong> — Upload PDFs, ask questions, get cited answers</div>
+            <div class="flow-box"><strong>Contract Generation</strong> — RAG-grounded contracts from real legal text</div>
+            <div class="flow-box"><strong>Contract Comparison</strong> — Side-by-side clause comparison with risk highlights</div>
+        </div>
+        <div>
+            <div class="flow-box green"><strong>Risk Detection</strong> — Auto-identify risky clauses with color-coded heatmap</div>
+            <div class="flow-box green"><strong>Deadline Extraction</strong> — Auto-extract dates with timeline + .ics export</div>
+            <div class="flow-box green"><strong>Compliance Checking</strong> — Verify contracts against mandatory legal requirements</div>
+            <div class="flow-box green"><strong>Scanned PDF Support</strong> — Read scanned Arabic contracts via multimodal AI + OCR fallback</div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5: Project Outcomes -->
+<!-- ============================================================ -->
+<section>
+    <h2>Project Outcomes — What We Deliver</h2>
+    <div class="two-col" style="font-size:0.72em;">
+        <div>
+            <h3>Product Outcomes</h3>
+            <div class="flow-box green">
+                <strong>Working AI Legal Assistant</strong><br>
+                Full web app: chat, document analysis, contract generation, comparison, risk detection — in Arabic & English
+            </div>
+            <div class="flow-box green">
+                <strong>Legal Clause Library</strong><br>
+                100+ law articles, 30 standard clauses, 5 contract templates, 20 compliance rules — structured & searchable
+            </div>
+            <div class="flow-box green">
+                <strong>Production-Grade Infrastructure</strong><br>
+                Auth, job queue, fallback chains, audit trail, bilingual UI — not a prototype, a real product
+            </div>
+        </div>
+        <div>
+            <h3>Academic Outcomes</h3>
+            <div class="flow-box blue">
+                <strong>12 Thesis-Worthy Contributions</strong><br>
+                Novel research: hierarchical RAG, hybrid search, multi-model Arabic orchestration, RAG-grounded generation, fine-tuned Arabic model
+            </div>
+            <div class="flow-box blue">
+                <strong>Fine-Tuned Arabic Legal Model</strong><br>
+                SILMA-Kashif-2B fine-tuned on 5,230 Egyptian legal QA pairs — improved citation accuracy & legal terminology
+            </div>
+            <div class="flow-box blue">
+                <strong>Evaluation & Benchmarks</strong><br>
+                RAG faithfulness measurement, retrieval relevance metrics, hallucination detection — proving the system works
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6: Target Users -->
+<!-- ============================================================ -->
+<section>
+    <h2>Target Users — Who Benefits?</h2>
+    <table style="font-size:0.68em;">
+        <thead>
+            <tr><th>User</th><th>Pain Point</th><th>How LegalMind Helps</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Junior Lawyers</strong></td>
+                <td>Overwhelmed by contract review; lack experience spotting risky clauses</td>
+                <td>Auto risk detection + plain-language explanations + citation-backed answers they can verify</td>
+            </tr>
+            <tr>
+                <td><strong>Freelancers & SME Owners</strong></td>
+                <td>Can't afford legal departments; sign contracts they don't fully understand</td>
+                <td>Free tool to understand obligations, detect risks, generate contracts — no lawyer needed for basic tasks</td>
+            </tr>
+            <tr>
+                <td><strong>Legal Students</strong></td>
+                <td>Textbook knowledge ≠ real contract complexity; hard to practice analysis</td>
+                <td>Learn by interacting with real contracts — ask questions, get explanations, compare clauses</td>
+            </tr>
+            <tr>
+                <td><strong>Anyone Handling Contracts</strong></td>
+                <td>Legal Arabic is dense & intimidating; no tool explains it simply</td>
+                <td>Arabic Q&A with citations, plain-language summaries, deadline tracking — clarity in their language</td>
+            </tr>
+        </tbody>
+    </table>
+    <br>
+    <div style="font-size:0.72em; background:#fff5f5; border-left:4px solid var(--accent); padding:10px 14px;">
+        <strong>Key insight:</strong> These users share one thing — they handle legal documents <em>without</em> a dedicated legal department. LegalMind gives them AI-powered legal clarity that was previously only available to those who could afford it.
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7: Why This Matters -->
+<!-- ============================================================ -->
+<section>
+    <h2>Why This Project Matters</h2>
+    <div class="two-col" style="font-size:0.72em;">
+        <div>
+            <div class="flow-box highlight">
+                <strong>The Problem</strong><br>
+                <ul style="margin:4px 0 0 16px;">
+                    <li>Legal Arabic is among the most complex languages for AI</li>
+                    <li>Existing tools are English-only or expensive (ChatGPT, Claude)</li>
+                    <li>No free tool provides <em>citation-backed</em> Arabic legal answers</li>
+                    <li>Scanned Arabic contracts are unreadable by most AI systems</li>
+                    <li>People sign contracts they don't understand — leading to disputes</li>
+                </ul>
+            </div>
+        </div>
+        <div>
+            <div class="flow-box green">
+                <strong>Our Solution</strong><br>
+                <ul style="margin:4px 0 0 16px;">
+                    <li>Multi-model orchestration optimized for Arabic legal text</li>
+                    <li>100% free — no credit card, no subscription</li>
+                    <li>RAG with in-line citations — every answer traceable to source</li>
+                    <li>Gemini multimodal + OCR fallback for scanned PDFs</li>
+                    <li>Risk detection + deadline tracking = proactive, not just reactive</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <br>
+    <div style="font-size:0.75em; text-align:center; background:var(--light-bg); border:2px solid var(--gold); border-radius:8px; padding:12px;">
+        <strong style="color:var(--gold);">Research Gap:</strong> No existing system combines Arabic RAG with citations + hierarchical chunking + hybrid search + multi-model orchestration + contract generation — all at $0 cost. LegalMind fills this gap.
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8: The Model Stack -->
+<!-- ============================================================ -->
+<section>
+    <h2>The Model Stack</h2>
+    <p style="font-size:0.75em; color:#718096;">4 models · 3 providers · $0 cost</p>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Role</th>
+                <th>Model</th>
+                <th>Provider</th>
+                <th>Key Strength</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>Primary LLM</strong></td>
+                <td>Gemini 2.5 Flash</td>
+                <td>Google AI Studio</td>
+                <td>1M context, multimodal, thinking mode</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><strong>Arabic RAG</strong></td>
+                <td>SILMA-Kashif-2B</td>
+                <td>HF Spaces / Ollama</td>
+                <td>Citation-backed Arabic answers</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><strong>Agent Layer</strong></td>
+                <td>Qwen3 Coder 480B</td>
+                <td>OpenRouter</td>
+                <td>Structured JSON extraction</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><strong>Embeddings</strong></td>
+                <td>text-embedding-004</td>
+                <td>Google AI Studio</td>
+                <td>Arabic + English vector creation</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="font-size:0.65em; color:#718096; margin-top:10px;">+ OCR Fallback: Arabic-Handwritten-OCR-4bit-v2 (HuggingFace Spaces) for low-quality scanned PDFs</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6: Model 1 — Gemini 2.5 Flash -->
+<!-- ============================================================ -->
+<section>
+    <h2>Model 1: Gemini 2.5 Flash</h2>
+    <div class="model-card gemini">
+        <div class="two-col">
+            <div>
+                <h3>Primary LLM — The Workhorse</h3>
+                <p style="font-size:0.72em;">Legal reasoning · Risk detection · Scanned PDF reading · Contract generation · Arabic & English</p>
+                <br>
+                <div><span class="tag tag-free">FREE</span> <span class="tag tag-cloud">CLOUD</span> <span class="tag tag-arabic">ARABIC</span></div>
+            </div>
+            <div>
+                <h3>Why This Model?</h3>
+                <ul style="font-size:0.7em;">
+                    <li><strong>1M token context</strong> — fits entire contracts in one pass</li>
+                    <li><strong>Multimodal</strong> — reads scanned PDFs as images (no OCR needed)</li>
+                    <li><strong>Thinking mode</strong> — configurable budget for deep legal reasoning</li>
+                    <li><strong>Strong Arabic</strong> — handles MSA + legal terminology</li>
+                    <li><strong>Free</strong> — Google AI Studio, no credit card</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <p style="font-size:0.65em; color:#718096;">Fallback: Gemma 4 31B (OpenRouter) — same multimodal + thinking, weaker Arabic</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7: Model 2 — SILMA-Kashif-2B -->
+<!-- ============================================================ -->
+<section>
+    <h2>Model 2: SILMA-Kashif-2B</h2>
+    <div class="model-card silma">
+        <div class="two-col">
+            <div>
+                <h3>Arabic RAG Response Generator</h3>
+                <p style="font-size:0.72em;">Arabic answers with in-line citations · Arabic contract validation</p>
+                <br>
+                <div><span class="tag tag-free">FREE</span> <span class="tag tag-cloud">HF SPACES</span> <span class="tag tag-local">OLLAMA</span> <span class="tag tag-arabic">ARABIC</span></div>
+            </div>
+            <div>
+                <h3>Why This Model?</h3>
+                <ul style="font-size:0.7em;">
+                    <li><strong>#1 open model</strong> in Arabic RAG benchmarks (3-9B range)</li>
+                    <li><strong>Citation support</strong> — quotes source text in responses</li>
+                    <li><strong>2B params</strong> — runs on free HF Spaces CPU</li>
+                    <li><strong>Fine-tuned</strong> on eg-legal-qa (5,230 Egyptian legal QA pairs)</li>
+                    <li><strong>Entity extraction</strong> — names, dates, amounts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <p style="font-size:0.65em; color:#718096;">Fallback: Cohere Command R7B Arabic (cloud API) — loses citation specialization</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8: Model 3 — Qwen3 Coder 480B -->
+<!-- ============================================================ -->
+<section>
+    <h2>Model 3: Qwen3 Coder 480B</h2>
+    <div class="model-card qwen">
+        <div class="two-col">
+            <div>
+                <h3>Agent Layer — Structured Extraction</h3>
+                <p style="font-size:0.72em;">Deadline extraction · Risk tagging · Obligation listing → JSON output</p>
+                <br>
+                <div><span class="tag tag-free">FREE</span> <span class="tag tag-cloud">OPENROUTER</span> <span class="tag tag-arabic">ARABIC</span></div>
+            </div>
+            <div>
+                <h3>Why This Model?</h3>
+                <ul style="font-size:0.7em;">
+                    <li><strong>Only free model</strong> combining strong Arabic + tool calling</li>
+                    <li><strong>35B active params</strong> — most reliable JSON among free models</li>
+                    <li><strong>9 providers</strong> on OpenRouter — highest uptime</li>
+                    <li><strong>Structured output</strong> — returns valid JSON consistently</li>
+                    <li>Handles Arabic agent requests like "استخرج جميع المواعيد النهائية"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <p style="font-size:0.65em; color:#718096;">Fallback: Gemini 2.5 Flash (reuse primary — simpler stack but consumes rate limit)</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 9: Model 4 — Embeddings + OCR -->
+<!-- ============================================================ -->
+<section>
+    <h2>Model 4: Embeddings & OCR Fallback</h2>
+    <div class="two-col">
+        <div class="model-card embed">
+            <h3>text-embedding-004</h3>
+            <p style="font-size:0.72em;">Converts document chunks & queries → vectors for similarity search</p>
+            <ul style="font-size:0.68em;">
+                <li>Same provider as Flash — no extra API key</li>
+                <li>Free + good Arabic support</li>
+                <li>768-dim vectors stored in MongoDB Atlas</li>
+            </ul>
+            <div><span class="tag tag-free">FREE</span> <span class="tag tag-cloud">GOOGLE</span></div>
+        </div>
+        <div class="model-card ocr">
+            <h3>Arabic OCR Fallback</h3>
+            <p style="font-size:0.72em;">Arabic-Handwritten-OCR-4bit-v2 on HF Spaces</p>
+            <ul style="font-size:0.68em;">
+                <li>97.2% accuracy on Arabic text</li>
+                <li>~3.8 GB — fits free HF Spaces</li>
+                <li>Only triggers when Flash can't read a scan</li>
+                <li>2-step pipeline: OCR → LLM</li>
+            </ul>
+            <div><span class="tag tag-free">FREE</span> <span class="tag tag-cloud">HF SPACES</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 10: High-Level Architecture -->
+<!-- ============================================================ -->
+<section>
+    <h2>System Architecture</h2>
+    <div style="font-size:0.7em;">
+        <div class="flow-box" style="text-align:center;">
+            <strong>Next.js + Tailwind CSS</strong> — Frontend (Chat UI, Dashboard, Document Library)
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box" style="text-align:center;">
+            <strong>Express + Node.js</strong> — Backend API (Auth, Routes, Orchestration)
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div style="display:flex; gap:10px;">
+            <div class="flow-box blue" style="flex:1; text-align:center;">
+                <strong>Model Router</strong><br>
+                <span class="small">Routes requests to the right model</span>
+            </div>
+            <div class="flow-box green" style="flex:1; text-align:center;">
+                <strong>NER Pipeline</strong><br>
+                <span class="small">Wojood + Gemini fallback</span>
+            </div>
+            <div class="flow-box highlight" style="flex:1; text-align:center;">
+                <strong>Compliance Engine</strong><br>
+                <span class="small">20 mandatory rules checker</span>
+            </div>
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div style="display:flex; gap:10px;">
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--blue);">
+                <strong>Gemini 2.5 Flash</strong><br>Primary LLM
+            </div>
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--green);">
+                <strong>SILMA-Kashif-2B</strong><br>Arabic RAG
+            </div>
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--gold);">
+                <strong>Qwen3 Coder 480B</strong><br>Agent Tasks
+            </div>
+            <div class="flow-box" style="flex:1; text-align:center; border-color:#805ad5;">
+                <strong>text-embedding-004</strong><br>Embeddings
+            </div>
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box" style="text-align:center;">
+            <strong>MongoDB Atlas</strong> — Vector Search + Document Storage + Clause Library
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 11: Tech Stack -->
+<!-- ============================================================ -->
+<section>
+    <h2>Tech Stack Summary</h2>
+    <table>
+        <thead>
+            <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Frontend</strong></td><td>Next.js + Tailwind CSS</td><td>Chat UI, Dashboard, Document Library</td></tr>
+            <tr><td><strong>Backend</strong></td><td>Node.js + Express</td><td>API routes, auth, orchestration</td></tr>
+            <tr><td><strong>Auth</strong></td><td>NextAuth.js</td><td>Email/password + Google OAuth</td></tr>
+            <tr><td><strong>AI Orchestration</strong></td><td>LangChain.js</td><td>RAG pipeline, model routing</td></tr>
+            <tr><td><strong>Primary LLM</strong></td><td>Gemini 2.5 Flash</td><td>Reasoning, scanned PDFs, generation</td></tr>
+            <tr><td><strong>Arabic RAG</strong></td><td>SILMA-Kashif-2B</td><td>Citation-backed Arabic answers</td></tr>
+            <tr><td><strong>Agent</strong></td><td>Qwen3 Coder 480B</td><td>Structured extraction → JSON</td></tr>
+            <tr><td><strong>Embeddings</strong></td><td>text-embedding-004</td><td>Vector creation for RAG</td></tr>
+            <tr><td><strong>Database</strong></td><td>MongoDB Atlas</td><td>Vector Search + document storage</td></tr>
+            <tr><td><strong>NER</strong></td><td>SinaLab/ArabicWojood-FlatNER</td><td>Entity extraction (LAW, MONEY, DATE, ORG, PERS)</td></tr>
+            <tr><td><strong>Compliance</strong></td><td>Clause Library Rules</td><td>20 mandatory legal requirement checks</td></tr>
+            <tr><td><strong>Validation</strong></td><td>Zod</td><td>Agent output schema validation</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 12: Document Processing Flow -->
+<!-- ============================================================ -->
+<section>
+    <h2>Flow 1: Document Upload & Processing</h2>
+    <div style="font-size:0.72em;">
+        <div class="flow-box" style="text-align:center;">
+            📄 <strong>User uploads PDF</strong>
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box blue" style="text-align:center;">
+            <strong>STEP 1: Process Document</strong><br>
+            Digital PDF → <code>pdf-parse</code> extracts text<br>
+            Scanned PDF → Gemini 2.5 Flash reads images directly<br>
+            <span class="small">(If Flash fails on low-quality scan → Arabic OCR fallback on HF Spaces)</span>
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box green" style="text-align:center;">
+            <strong>STEP 2: Hierarchical Chunking</strong><br>
+            Parent chunks (full articles/clauses) + Child chunks (paragraphs/sub-clauses)<br>
+            Metadata: clause number, article ref, section, page, parties, jurisdiction
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box" style="text-align:center; border-color:#805ad5;">
+            <strong>STEP 3: Create Embeddings</strong><br>
+            text-embedding-004 → Convert chunks to 768-dim vectors<br>
+            Store vectors + metadata in MongoDB Atlas Vector Search
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box highlight" style="text-align:center;">
+            <strong>STEP 4: Agent Analysis (async)</strong><br>
+            Qwen3 Coder 480B → Risk detection + Deadline extraction → Validated JSON → MongoDB
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 13: RAG Query Flow -->
+<!-- ============================================================ -->
+<section>
+    <h2>Flow 2: User Asks a Question (RAG)</h2>
+    <div style="font-size:0.72em;">
+        <div class="flow-box" style="text-align:center;">
+            💬 <strong>User asks a question</strong> (Arabic or English)
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box" style="text-align:center; border-color:#805ad5;">
+            <strong>STEP 1: Embed Question</strong><br>
+            text-embedding-004 → Convert question to vector
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box green" style="text-align:center;">
+            <strong>STEP 2: Hybrid Search</strong><br>
+            Dense vector search (semantic) + Sparse BM25 (keyword exact match)<br>
+            Reciprocal Rank Fusion (RRF) merges results<br>
+            Fetch child chunks (precise) + parent chunks (context)
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box blue" style="text-align:center;">
+            <strong>STEP 3: Route to Model</strong>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--green);">
+                🇸🇦 Arabic + document context?<br><strong>→ SILMA-Kashif-2B</strong><br><span class="small">Citation-backed answer</span>
+            </div>
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--blue);">
+                🧠 Complex reasoning?<br><strong>→ Gemini 2.5 Flash</strong><br><span class="small">Deep legal analysis</span>
+            </div>
+            <div class="flow-box" style="flex:1; text-align:center; border-color:var(--gold);">
+                🔧 Agent task? (extract/tag)<br><strong>→ Qwen3 Coder 480B</strong><br><span class="small">Structured JSON</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 14: Contract Generation Flow -->
+<!-- ============================================================ -->
+<section>
+    <h2>Flow 3: Contract Generation (RAG-Grounded)</h2>
+    <p style="font-size:0.7em; color:var(--accent); font-weight:600;">Key innovation: Contracts assembled from REAL legal text, not hallucinated</p>
+    <div style="font-size:0.72em;">
+        <div class="flow-box" style="text-align:center;">
+            📝 <strong>User: "Create an Arabic employment contract under Egyptian law..."</strong>
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box" style="text-align:center; border-color:#805ad5;">
+            <strong>STEP 1: Retrieve from Legal Clause Library</strong><br>
+            Vector search → matching contract template + relevant law articles + standard clauses
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box blue" style="text-align:center;">
+            <strong>STEP 2: Gemini 2.5 Flash generates contract</strong><br>
+            Prompt = retrieved templates + law articles + clauses + user specs<br>
+            1M token context fits ALL retrieved context → no hallucinated citations
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box green" style="text-align:center;">
+            <strong>STEP 3: SILMA-Kashif-2B validates (Arabic only)</strong><br>
+            هل العقد يحتوي على جميع البنود الإلزامية؟ · هل المصطلحات القانونية صحيحة؟
+        </div>
+        <div class="arrow-down">⬇</div>
+        <div class="flow-box highlight" style="text-align:center;">
+            <strong>STEP 4: Qwen3 Coder 480B extracts metadata</strong><br>
+            Structured JSON: parties, dates, amounts, clause list → Validated by Zod → MongoDB
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 15: OCR Strategy -->
+<!-- ============================================================ -->
+<section>
+    <h2>Scanned PDF Strategy</h2>
+    <div style="font-size:0.72em;">
+        <div class="flow-box blue" style="text-align:center;">
+            <strong>Primary: Gemini 2.5 Flash (1-step pipeline)</strong><br>
+            Reads scanned PDF pages directly as images → extracts text + reasons in one step<br>
+            Handles 90%+ of scanned PDFs — no separate OCR needed
+        </div>
+        <div class="arrow-down">⬇ Flash fails (blurry, handwritten, low contrast)</div>
+        <div class="flow-box highlight" style="text-align:center;">
+            <strong>Fallback: Arabic-Handwritten-OCR-4bit-v2 (2-step pipeline)</strong><br>
+            Send image to HF Spaces endpoint → Get extracted Arabic text → Send text to LLM<br>
+            97.2% accuracy · Free cloud API · ~5-10 sec/image on CPU
+        </div>
+    </div>
+    <br>
+    <table>
+        <thead><tr><th>Approach</th><th>Pipeline</th><th>Accuracy</th><th>Speed</th><th>Cost</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Gemini Flash (primary)</strong></td><td>1-step</td><td>Strong</td><td>Instant</td><td>Free</td></tr>
+            <tr><td><strong>Arabic OCR (fallback)</strong></td><td>2-step</td><td>97.2%</td><td>5-10 sec</td><td>Free</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 16: RAG Architecture Deep Dive -->
+<!-- ============================================================ -->
+<section>
+    <h2>RAG Architecture — Key Design Decisions</h2>
+    <div class="two-col" style="font-size:0.72em;">
+        <div>
+            <div class="flow-box" style="border-color:var(--green);">
+                <strong>Hierarchical Chunking</strong><br>
+                Parent: full article/clause<br>
+                Child: paragraph/sub-clause<br>
+                → Preserves legal document structure
+            </div>
+            <div class="flow-box" style="border-color:var(--blue);">
+                <strong>Hybrid Search</strong><br>
+                Dense (semantic) + Sparse (BM25 keyword)<br>
+                RRF merges results<br>
+                → Exact legal term matches + semantic understanding
+            </div>
+        </div>
+        <div>
+            <div class="flow-box" style="border-color:var(--gold);">
+                <strong>Closed-Loop RAG</strong><br>
+                Answers grounded ONLY in document text<br>
+                No external knowledge injection<br>
+                → Prevents hallucination
+            </div>
+            <div class="flow-box" style="border-color:#805ad5;">
+                <strong>In-Line Citations</strong><br>
+                SILMA-Kashif quotes source text<br>
+                Users can verify answers<br>
+                → Trust & transparency
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 17: Legal Clause Library -->
+<!-- ============================================================ -->
+<section>
+    <h2>Legal Clause Library</h2>
+    <p style="font-size:0.75em;">MongoDB collection storing templates, clauses, and law articles — the knowledge base for RAG-grounded generation.</p>
+    <div class="two-col" style="font-size:0.72em;">
+        <div>
+            <h3>Content</h3>
+            <table>
+                <thead><tr><th>Type</th><th>Count</th></tr></thead>
+                <tbody>
+                    <tr><td>Contract templates</td><td>5</td></tr>
+                    <tr><td>Standard clauses</td><td>30</td></tr>
+                    <tr><td>Law articles</td><td>100</td></tr>
+                    <tr><td>Compliance rules</td><td>20</td></tr>
+                </tbody>
+            </table>
+            <p style="font-size:0.65em; color:#718096;">~2-3 days to collect & structure</p>
+        </div>
+        <div>
+            <h3>Schema</h3>
+            <ul style="font-size:0.65em;">
+                <li><code>type</code>: template | clause | law_article | compliance_rule</li>
+                <li><code>contract_type</code>: employment | lease | nda | service | sales</li>
+                <li><code;jurisdiction</code>: egypt | saudi | uae</li>
+                <li><code>language</code>: ar | en | bilingual</li>
+                <li><code>content</code>: Full text</li>
+                <li><code>metadata</code>: law_reference, section, mandatory</li>
+                <li><code>embedding</code>: 768-dim vector</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 18: Fallback Chain -->
+<!-- ============================================================ -->
+<section>
+    <h2>Fallback & Resilience</h2>
+    <p style="font-size:0.75em;">Every model has a backup — the system never fully goes down.</p>
+    <table class="fallback-table" style="font-size:0.62em;">
+        <thead>
+            <tr><th>Role</th><th>Primary</th><th>Fallback 1</th><th>Fallback 2</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Primary LLM</td><td>Gemini 2.5 Flash</td><td>Gemma 4 31B (OpenRouter)</td><td>Nemotron Nano 12B VL</td></tr>
+            <tr><td>Arabic RAG Q&A</td><td>SILMA-Kashif (HF Spaces)</td><td>SILMA-Kashif (Ollama local)</td><td>Cohere Command R7B</td></tr>
+            <tr><td>Arabic Validation</td><td>SILMA-Kashif (HF Spaces)</td><td>Cohere Command R7B</td><td>Gemini Flash (EN check)</td></tr>
+            <tr><td>Contract Generation</td><td>Gemini Flash (RAG-grounded)</td><td>Gemma 4 31B</td><td>—</td></tr>
+            <tr><td>Agent Tasks</td><td>Qwen3 Coder 480B</td><td>Gemini Flash (reuse)</td><td>—</td></tr>
+            <tr><td>Embeddings</td><td>text-embedding-004</td><td>BGE-M3 (self-hosted)</td><td>—</td></tr>
+            <tr><td>Arabic OCR</td><td>Gemini Flash (1-step)</td><td>Arabic-OCR-4bit (HF Spaces)</td><td>Arabic-EN-OCR-v3 (local)</td></tr>
+        </tbody>
+    </table>
+    <br>
+    <div style="font-size:0.68em;">
+        <strong>Resilience mechanisms:</strong> Key Pool Manager (3 API keys, round-robin) · Retry with exponential backoff · Circuit breaker (opossum) · Rate limiting
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 19: Build Roadmap -->
+<!-- ============================================================ -->
+<section>
+    <h2>Build Roadmap</h2>
+    <div style="font-size:0.68em;">
+        <div class="timeline-item">
+            <div class="timeline-dot dot-green"></div>
+            <div><strong>Tier 1: Accounts & Infrastructure</strong> (1-2 days) — MongoDB, Redis, API keys, HF Spaces deployments</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-green"></div>
+            <div><strong>Tier 2: Project Skeleton</strong> (1 day) — Next.js + Express monorepo, .env, DB schemas, health endpoint</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-green"></div>
+            <div><strong>Tier 3: Legal Clause Library Data</strong> (2-3 days) — 100 law articles, 30 clauses, 5 templates, 20 compliance rules</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-yellow"></div>
+            <div><strong>Tier 4: Core Backend</strong> (1.5 weeks) — Model Router, Key Pool, Auth, PDF Upload, Embedding Pipeline</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-yellow"></div>
+            <div><strong>Tier 5: RAG Pipeline</strong> (1.5 weeks) — Hierarchical chunking, Hybrid search, Query flow, Conversation memory</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-yellow"></div>
+            <div><strong>Tier 6: Agents + Job Queue</strong> (1.5 weeks) — Zod validation, Risk agent, Deadline agent, BullMQ + Socket.io</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-orange"></div>
+            <div><strong>Tier 7: Advanced Features</strong> (2 weeks) — Contract generation, Comparison, Risk heatmap, Timeline, Multi-doc queries</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot dot-red"></div>
+            <div><strong>Tier 8: Production Hardening + UI</strong> (1.5 weeks) — Circuit breaker, Confidence scoring, Audit trail, Bilingual UI</div>
+        </div>
+    </div>
+    <p style="font-size:0.72em; margin-top:10px; text-align:center;"><strong>Total: ~10-12 weeks · 42 tasks</strong></p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 20: Timeline Visual -->
+<!-- ============================================================ -->
+<section>
+    <h2>Timeline Overview</h2>
+    <div style="display:flex; align-items:flex-end; justify-content:center; gap:6px; height:250px; padding-top:20px;">
+        <div style="text-align:center;">
+            <div style="background:var(--green); color:white; width:70px; height:30px; line-height:30px; border-radius:4px; font-size:0.6em;">1-2d</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 1</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--green); color:white; width:70px; height:30px; line-height:30px; border-radius:4px; font-size:0.6em;">1d</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 2</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--green); color:white; width:70px; height:50px; line-height:50px; border-radius:4px; font-size:0.6em;">2-3d</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 3</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--gold); color:white; width:70px; height:100px; line-height:100px; border-radius:4px; font-size:0.6em;">1.5w</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 4</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--gold); color:white; width:70px; height:100px; line-height:100px; border-radius:4px; font-size:0.6em;">1.5w</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 5</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--gold); color:white; width:70px; height:100px; line-height:100px; border-radius:4px; font-size:0.6em;">1.5w</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 6</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:#dd6b20; color:white; width:70px; height:140px; line-height:140px; border-radius:4px; font-size:0.6em;">2w</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 7</p>
+        </div>
+        <div style="text-align:center;">
+            <div style="background:var(--accent); color:white; width:70px; height:100px; line-height:100px; border-radius:4px; font-size:0.6em;">1.5w</div>
+            <p style="font-size:0.5em; margin-top:4px;">Tier 8</p>
+        </div>
+    </div>
+    <p style="text-align:center; font-size:0.8em; margin-top:15px;"><strong>Total: ~10-12 weeks</strong></p>
+    <p style="text-align:center; font-size:0.65em; color:#718096;">🟢 Easy &nbsp; 🟡 Medium &nbsp; 🟠 Hard &nbsp; 🔴 Hardest</p>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 21: Open Problems -->
+<!-- ============================================================ -->
+<section>
+    <h2>Open Problems to Solve</h2>
+    <table style="font-size:0.68em;">
+        <thead>
+            <tr><th>#</th><th>Problem</th><th>When</th><th>Impact if Unsolved</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td><strong>RAG Chunking Strategy</strong></td><td>Tier 5</td><td>Entire RAG pipeline produces irrelevant answers</td></tr>
+            <tr><td>2</td><td><strong>Agent JSON Reliability</strong></td><td>Tier 6</td><td>Dashboard features break randomly</td></tr>
+            <tr><td>3</td><td><strong>Hallucination Measurement</strong></td><td>After Tier 5</td><td>Can't prove system works in thesis</td></tr>
+            <tr><td>4</td><td><strong>Scanned Arabic PDF Quality</strong></td><td>Tier 4</td><td>Can't process low-quality scanned contracts</td></tr>
+            <tr><td>5</td><td><strong>Rate Limit Resilience</strong></td><td>Tier 8</td><td>Demo can fail live</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 22: Thesis Contributions -->
+<!-- ============================================================ -->
+<section>
+    <h2>12 Thesis-Worthy Contributions</h2>
+    <div style="font-size:0.68em;">
+        <div class="thesis-item">1. Multi-model Arabic legal AI orchestration</div>
+        <div class="thesis-item">2. Hierarchical RAG with parent-child chunking</div>
+        <div class="thesis-item">3. Hybrid dense + sparse search for legal documents</div>
+        <div class="thesis-item">4. Cross-document legal intelligence</div>
+        <div class="thesis-item">5. RAG with in-line source citations (Kashif)</div>
+        <div class="thesis-item">6. Fine-tuned Arabic RAG model on eg-legal-qa dataset</div>
+        <div class="thesis-item">7. Automatic risk detection + deadline extraction agents</div>
+        <div class="thesis-item">8. Contract comparison dashboard</div>
+        <div class="thesis-item">9. Visual risk heatmap on legal documents</div>
+        <div class="thesis-item">10. Circuit breaker + fallback routing for AI resilience</div>
+        <div class="thesis-item">11. Audit trail for AI decisions</div>
+        <div class="thesis-item">12. RAG faithfulness evaluation methodology</div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 23: What We DON'T Need -->
+<!-- ============================================================ -->
+<section>
+    <h2>What We Eliminated (And Why)</h2>
+    <table style="font-size:0.6em;">
+        <thead><tr><th>Eliminated</th><th>Reason</th></tr></thead>
+        <tbody>
+            <tr><td>Trinity Large Preview</td><td>No image input, weak Arabic — Flash covers all strengths</td></tr>
+            <tr><td>SILMA-9B, Fanar-9B, ALLaM-7B</td><td>No RAG specialization, no citations, need 12-16GB VRAM</td></tr>
+            <tr><td>Qwen3 Next 80B A3B</td><td>Only 3B active params, no thinking mode</td></tr>
+            <tr><td>all-MiniLM-L6-v2</td><td>English-centric, 256 token context — useless for Arabic</td></tr>
+            <tr><td>OpenAI embeddings</td><td>Not free</td></tr>
+            <tr><td>Gemini 2.0 Flash</td><td>DEPRECATED (retiring June 2026)</td></tr>
+            <tr><td>Collaborative annotations</td><td>Real-time sync too complex → Future Work</td></tr>
+            <tr><td>PWA / offline mode</td><td>Service Worker edge cases → Future Work</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 24: Next Steps -->
+<!-- ============================================================ -->
+<section>
+    <h2>Next Steps — Where We Start</h2>
+    <div style="font-size:0.75em;">
+        <div class="flow-box green">
+            <strong>Today:</strong> Tier 1 — Create all accounts (MongoDB, Redis, Google AI Studio ×3, OpenRouter, Cohere, HF) + Deploy SILMA + OCR on HF Spaces
+        </div>
+        <div class="flow-box green">
+            <strong>This Week:</strong> Tier 2 — Scaffold Next.js + Express monorepo, .env, DB schemas + Tier 3 — Build Legal Clause Library data
+        </div>
+        <div class="flow-box blue">
+            <strong>Next Week:</strong> Tier 4 — Model Router, Key Pool Manager, Auth, PDF Upload endpoint, Embedding pipeline
+        </div>
+        <div class="flow-box">
+            <strong>Weeks 3-6:</strong> Tiers 5-6 — RAG Pipeline + Agent System + Job Queue (the thesis core)
+        </div>
+        <div class="flow-box highlight">
+            <strong>Weeks 7-10:</strong> Tiers 7-8 — Advanced Features + Production Hardening + Full UI
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 25: Summary -->
+<!-- ============================================================ -->
+<section class="center">
+    <h2 style="border-bottom:none;">Summary</h2>
+    <div style="font-size:0.85em; text-align:center; max-width:700px; margin:0 auto;">
+        <p><strong>LegalMind</strong> = 4 free AI models orchestrated to provide</p>
+        <p style="color:var(--accent); font-size:1.1em; font-weight:700;">Legal chat · Document analysis · Contract generation · Risk detection</p>
+        <p>in both <strong>Arabic</strong> and <strong>English</strong></p>
+        <br>
+        <div style="display:flex; justify-content:center; gap:30px; font-size:0.8em;">
+            <div><span class="badge badge-blue">Gemini Flash</span> Reasoning</div>
+            <div><span class="badge badge-green">SILMA-Kashif</span> Arabic RAG</div>
+            <div><span class="badge badge-gold">Qwen3 Coder</span> Agents</div>
+            <div><span class="badge badge-primary">Embeddings</span> Vectors</div>
+        </div>
+        <br>
+        <p style="font-size:0.75em; color:#718096;">RAG-grounded · Citation-backed · Fallback-resilient · $0 cost</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- SLIDE 26: Thank You -->
+<!-- ============================================================ -->
+<section class="center title-slide">
+    <h1>Thank You</h1>
+    <p style="font-size:1em; color:var(--primary);">Questions & Discussion</p>
+    <p style="font-size:0.7em; color:#718096; margin-top:30px;">LegalMind — Peace of Mind through Clarity</p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+<script>
+    Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        transition: 'slide',
+        transitionSpeed: 'default',
+        width: 1100,
+        height: 700,
+        margin: 0.04,
+        plugins: [ RevealHighlight ]
+    });
+</script>
+</body>
+</html>
