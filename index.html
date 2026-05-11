@@ -928,8 +928,8 @@
                 and document drafting.</span
               >
               <div class="comp-tags">
-                <span class="tag tag-r">Paid</span
-                ><span class="tag tag-r">Not Egypt-specialized</span>
+                <!-- <span class="tag tag-r">Paid</span -->
+                <span class="tag tag-r">Not Egypt-specialized</span>
               </div>
             </div>
             <div class="comp-row">
@@ -960,8 +960,7 @@
               >
               <div class="comp-tags">
                 <span class="tag tag-r">No sources</span
-                ><span class="tag tag-r">Legal hallucination</span
-                ><span class="tag tag-r">Paid</span>
+                ><span class="tag tag-r">Legal hallucination</span>
               </div>
             </div>
           </div>
@@ -1000,7 +999,7 @@
                 >Each answer is supported by a specific legal article that can
                 be verified.
               </div>
-              <div
+              <!-- <div
                 style="
                   font-size: clamp(10px, 1.2vw, 13px);
                   color: var(--slate2);
@@ -1015,7 +1014,7 @@
                   >Completely free</strong
                 >No credit card required — suitable for students, junior
                 lawyers, and startups.
-              </div>
+              </div> -->
               <div
                 style="
                   font-size: clamp(10px, 1.2vw, 13px);
@@ -1054,7 +1053,7 @@
                 Full specialization in Egyptian law — the only one in the market
               </li>
               <li>Answers backed by verifiable legal sources</li>
-              <li>100% free — no cost to the user</li>
+              <!-- <li>100% free — no cost to the user</li> -->
               <li>Supports scanned documents in Arabic</li>
               <li>Works in both Arabic and English</li>
             </ul>
@@ -1149,82 +1148,183 @@
           >
             <div
               style="
-                padding: clamp(14px, 2vw, 22px);
-                background: var(--ink2);
-                border-radius: 12px;
-                border: 1px solid rgba(255, 255, 255, 0.07);
+                padding: clamp(16px, 3vw, 28px);
+                background: #0f1115; /* خلفية داكنة احترافية */
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
               "
             >
               <div
                 style="
                   font-size: clamp(10px, 1.2vw, 13px);
-                  color: var(--slate);
-                  margin-bottom: 12px;
+                  color: #94a3b8;
+                  margin-bottom: 20px;
                   text-transform: uppercase;
-                  letter-spacing: 2px;
+                  letter-spacing: 3px;
+                  font-weight: 600;
+                  display: flex;
+                  justify-content: space-between;
                 "
               >
-                Target segment size
+                <span>Target Market Segments</span>
+                <span style="color: var(--gold)">Potential Reach</span>
               </div>
-              <div class="bar-wrap">
+
+              <div
+                class="bar-wrap"
+                style="display: flex; flex-direction: column; gap: 18px"
+              >
                 <div class="bar-row">
-                  <span class="bar-label">Lawyers in Egypt</span>
-                  <div class="bar-track">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    <span class="bar-label" style="color: #eee; font-size: 14px"
+                      >Lawyers in Egypt</span
+                    >
+                    <span
+                      style="
+                        color: var(--gold);
+                        font-weight: bold;
+                        font-size: 13px;
+                      "
+                      >+100,000</span
+                    >
+                  </div>
+                  <div
+                    class="bar-track"
+                    style="
+                      background: rgba(255, 255, 255, 0.05);
+                      border-radius: 50px;
+                      height: 10px;
+                      overflow: hidden;
+                    "
+                  >
                     <div
                       class="bar-fill"
                       style="
-                        width: 75%;
-                        background: linear-gradient(
-                          90deg,
-                          var(--gold),
-                          var(--gold2)
-                        );
+                        width: 15%;
+                        height: 100%;
+                        background: linear-gradient(90deg, #d4af37, #f1c40f);
+                        border-radius: 50px;
+                        transition: width 1s ease;
                       "
-                    >
-                      <span>+100,000</span>
-                    </div>
+                    ></div>
                   </div>
                 </div>
+
                 <div class="bar-row">
-                  <span class="bar-label">Law students</span>
-                  <div class="bar-track">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    <span class="bar-label" style="color: #eee; font-size: 14px"
+                      >Law Students</span
+                    >
+                    <span
+                      style="color: #60a5fa; font-weight: bold; font-size: 13px"
+                      >~200,000</span
+                    >
+                  </div>
+                  <div
+                    class="bar-track"
+                    style="
+                      background: rgba(255, 255, 255, 0.05);
+                      border-radius: 50px;
+                      height: 10px;
+                      overflow: hidden;
+                    "
+                  >
                     <div
                       class="bar-fill"
                       style="
-                        width: 90%;
+                        width: 25%;
+                        height: 100%;
                         background: linear-gradient(90deg, #3b82f6, #60a5fa);
+                        border-radius: 50px;
                       "
-                    >
-                      <span>~200,000</span>
-                    </div>
+                    ></div>
                   </div>
                 </div>
+
                 <div class="bar-row">
-                  <span class="bar-label">Small businesses</span>
-                  <div class="bar-track">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    <span class="bar-label" style="color: #eee; font-size: 14px"
+                      >Small Businesses (SMEs)</span
+                    >
+                    <span
+                      style="color: #10b981; font-weight: bold; font-size: 13px"
+                      >+2.5 Million</span
+                    >
+                  </div>
+                  <div
+                    class="bar-track"
+                    style="
+                      background: rgba(255, 255, 255, 0.05);
+                      border-radius: 50px;
+                      height: 10px;
+                      overflow: hidden;
+                    "
+                  >
+                    <div
+                      class="bar-fill"
+                      style="
+                        width: 70%;
+                        height: 100%;
+                        background: linear-gradient(90deg, #10b981, #34d399);
+                        border-radius: 50px;
+                      "
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="bar-row">
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      margin-bottom: 6px;
+                    "
+                  >
+                    <span class="bar-label" style="color: #eee; font-size: 14px"
+                      >Ordinary Individuals</span
+                    >
+                    <span
+                      style="color: #8b5cf6; font-weight: bold; font-size: 13px"
+                      >Millions</span
+                    >
+                  </div>
+                  <div
+                    class="bar-track"
+                    style="
+                      background: rgba(255, 255, 255, 0.05);
+                      border-radius: 50px;
+                      height: 10px;
+                      overflow: hidden;
+                    "
+                  >
                     <div
                       class="bar-fill"
                       style="
                         width: 100%;
-                        background: linear-gradient(90deg, #10b981, #6ee7b7);
+                        height: 100%;
+                        background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+                        border-radius: 50px;
                       "
-                    >
-                      <span>+2.5 million</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="bar-row">
-                  <span class="bar-label">Ordinary individuals</span>
-                  <div class="bar-track">
-                    <div
-                      class="bar-fill"
-                      style="
-                        width: 100%;
-                        background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
-                      "
-                    >
-                      <span>millions</span>
-                    </div>
+                    ></div>
                   </div>
                 </div>
               </div>
@@ -1280,7 +1380,7 @@
                 </div>
               </div>
             </div>
-            <div class="req-item">
+            <!-- <div class="req-item">
               <span class="req-icon">🗄️</span>
               <div>
                 <div class="req-title">Legal database</div>
@@ -1290,7 +1390,7 @@
                   Legislation Authority and Ministry of Justice.
                 </div>
               </div>
-            </div>
+            </div> -->
             <div class="req-item">
               <span class="req-icon">🔑</span>
               <div>
